@@ -201,3 +201,15 @@ footer {
   color: var(--color-muted);
   font-size: 0.9375rem;
 }
+
+@media (max-width: 56rem) {
+  .site-header nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+  }
+}
