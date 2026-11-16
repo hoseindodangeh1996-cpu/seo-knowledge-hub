@@ -1,0 +1,15 @@
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Local-only drafts awaiting review
+drafts/
+
+# Secrets and local settings
+.env
+
+# Local logs
+*.log
