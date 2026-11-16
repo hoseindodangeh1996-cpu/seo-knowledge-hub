@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="intro">
+      <p class="kicker">Hosein Dodangeh · SEO &amp; Python automation</p>
+      <h1>Learning SEO by building real things.</h1>
+      <p class="lead">I'm working toward a career in SEO, and this site is how I practice it: I follow the industry, write up what matters, and build small Python tools for the repetitive parts.</p>
+      <p>It's a working portfolio and a live experiment. Everything here is something I built or researched myself, and I try to be clear about what is finished and what is still in progress.</p>
+    </section>
+
+    <section aria-labelledby="sections-title">
+      <h2 id="sections-title">What's on this site</h2>
+      <ul class="section-list">
+        <li>
+          <h3><a href="{{ root }}updates/">SEO Knowledge &amp; Updates</a></h3>
+          <p>Short, sourced summaries of SEO news and research, with a note on why each one matters.</p>
+        </li>
+        <li>
+          <h3><a href="{{ root }}automation/">Automation Lab</a></h3>
+          <p>How the Python workflow behind this site works: what is automated, what I review by hand, and where its limits are.</p>
+        </li>
+        <li>
+          <h3><a href="{{ root }}projects/">Projects &amp; Case Studies</a></h3>
+          <p>Hands-on SEO work and experiments, written up with what I did and what I learned.</p>
+        </li>
+        <li>
+          <h3><a href="{{ root }}link-building/">Link Building &amp; Outreach</a></h3>
+          <p>My research process for finding relevant, legitimate link opportunities, with sample reports.</p>
+        </li>
+      </ul>
+    </section>
+{% endblock %}

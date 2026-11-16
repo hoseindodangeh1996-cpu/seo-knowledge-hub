@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ root }}static/css/main.css">
+  <script src="{{ root }}static/js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="{{ root or './' }}">SEO Knowledge Hub</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="{{ root }}updates/">Updates</a></li>
+        <li><a href="{{ root }}automation/">Automation Lab</a></li>
+        <li><a href="{{ root }}projects/">Projects</a></li>
+        <li><a href="{{ root }}link-building/">Link Building</a></li>
+        <li><a href="{{ root }}about/">About</a></li>
+        <li><a href="{{ root }}contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>Hosein Dodangeh · Built with hand-written HTML and CSS.</p>
+  </footer>
+</body>
+</html>
