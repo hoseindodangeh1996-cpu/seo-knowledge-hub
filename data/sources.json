@@ -1,0 +1,96 @@
+{
+  "max_items_per_source": 5,
+  "ai_keywords": [
+    "search",
+    "web",
+    "crawl",
+    "publisher",
+    "browser",
+    "browsing",
+    "agent",
+    "ads",
+    "advertis",
+    "citation",
+    "robots",
+    "seo",
+    "shopping",
+    "ai overview",
+    "ai mode",
+    "spam",
+    "ranking"
+  ],
+  "sources": [
+    {
+      "name": "Google Search Central Blog",
+      "kind": "rss",
+      "url": "https://developers.google.com/search/blog/feed.xml",
+      "type": "Official"
+    },
+    {
+      "name": "Google Search Blog",
+      "kind": "rss",
+      "url": "https://blog.google/products/search/rss/",
+      "type": "Official",
+      "filter": "ai_keywords"
+    },
+    {
+      "name": "Bing Webmaster Blog",
+      "kind": "rss",
+      "url": "https://blogs.bing.com/webmaster/feed",
+      "type": "Official"
+    },
+    {
+      "name": "OpenAI News",
+      "kind": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "type": "Official",
+      "filter": "ai_keywords"
+    },
+    {
+      "name": "Anthropic News",
+      "kind": "sitemap",
+      "url": "https://www.anthropic.com/sitemap.xml",
+      "url_prefix": "https://www.anthropic.com/news/",
+      "type": "Official",
+      "filter": "ai_keywords"
+    },
+    {
+      "name": "Google AI Blog",
+      "kind": "rss",
+      "url": "https://blog.google/technology/ai/rss/",
+      "type": "Official",
+      "filter": "ai_keywords"
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "kind": "rss",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "type": "Official",
+      "filter": "ai_keywords"
+    },
+    {
+      "name": "Search Engine Journal",
+      "kind": "rss",
+      "url": "https://www.searchenginejournal.com/feed/",
+      "type": "Commentary"
+    },
+    {
+      "name": "Ahrefs Blog",
+      "kind": "rss",
+      "url": "https://ahrefs.com/blog/feed/",
+      "type": "Commentary"
+    },
+    {
+      "name": "Moz Blog",
+      "kind": "rss",
+      "url": "https://moz.com/blog/feed",
+      "type": "Commentary"
+    },
+    {
+      "name": "Semrush Blog",
+      "kind": "rss",
+      "url": "https://www.semrush.com/blog/feed/",
+      "type": "Commentary"
+    }
+  ]
+}

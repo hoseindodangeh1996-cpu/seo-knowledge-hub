@@ -13,3 +13,6 @@ drafts/
 
 # Local logs
 *.log
+
+# Test cache
+.pytest_cache/
