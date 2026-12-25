@@ -17,5 +17,5 @@ preview:
 research:
 	$(PYTHON) automation/collect.py
 
-test:
+test: build
 	$(PYTHON) -m pytest -q

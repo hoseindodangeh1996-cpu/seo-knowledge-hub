@@ -5,7 +5,7 @@ Source: Google Search Central Blog
 Source_Title: How to be heard within the AI search conversation
 Source_URL: https://developers.google.com/search/blog/2026/12/the-ai-search-conversation
 Tags: ai-search, ai-overviews, search-console
-Description: Google says existing SEO guidance still applies to AI Overviews and AI Mode, and lists practical steps: first-hand content, multimodal media, and the new Search Console AI reports.
+Description: Google says its usual SEO advice still applies to AI Overviews and AI Mode, and suggests first-hand content, good media and the new AI reports.
 
 Google says AI Overviews and AI Mode use the same core ranking and quality systems as Search, so its existing SEO guidance still applies. The post suggests calling this work "AI SEO."
 
