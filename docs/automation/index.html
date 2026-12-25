@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automation Lab · SEO Knowledge Hub</title>
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/main.css">
+  <script src="../static/js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="../">SEO Knowledge Hub</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../updates/">Updates</a></li>
+        <li><a href="../automation/">Automation Lab</a></li>
+        <li><a href="../projects/">Projects</a></li>
+        <li><a href="../link-building/">Link Building</a></li>
+        <li><a href="../about/">About</a></li>
+        <li><a href="../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    
+    <article class="page">
+      <h1>Automation Lab</h1>
+      <p>This page documents the Python tooling behind this site. I update it as the work progresses, and I only describe things that actually exist.</p>
+<h2>What works today</h2>
+<ul>
+<li><strong>Site build.</strong> A Python script turns Markdown files and Jinja2 templates into the finished HTML pages. One command rebuilds the whole site.</li>
+</ul>
+<h2>What I'm building next</h2>
+<ul>
+<li><strong>Source discovery.</strong> Reading the RSS feeds of official blogs and established SEO publications to find new articles.</li>
+<li><strong>Duplicate and relevance checks.</strong> Skipping items that were already seen, are out of date, or are off-topic.</li>
+<li><strong>Draft preparation.</strong> Creating a draft for each item with its source, original publication date, and type.</li>
+<li><strong>Validation.</strong> Checking every draft for required fields and working links before it can be published.</li>
+</ul>
+<h2>What stays manual</h2>
+<p>I read the original article and write the summary myself. Nothing is published until I have reviewed it.</p>
+<h2>Known limits</h2>
+<ul>
+<li>Feeds usually carry only a short excerpt, so the workflow can find an article but cannot judge its quality.</li>
+<li>The workflow runs on my own computer, so it only runs when that computer is on.</li>
+</ul>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>Hosein Dodangeh · Built with hand-written HTML and CSS.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google explains how to move to a CDN without a crawl spike · SEO Knowledge Hub</title>
+  <link rel="icon" href="../../static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/css/main.css">
+  <script src="../../static/js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="../../">SEO Knowledge Hub</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../../updates/">Updates</a></li>
+        <li><a href="../../automation/">Automation Lab</a></li>
+        <li><a href="../../projects/">Projects</a></li>
+        <li><a href="../../link-building/">Link Building</a></li>
+        <li><a href="../../about/">About</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    
+    <article class="page update">
+      <p class="kicker">Official · Google Search Central Blog · <time datetime="2026-11-11">11 November 2026</time></p>
+      <h1>Google explains how to move to a CDN without a crawl spike</h1>
+      <p>Google's Search team warns that putting a site behind a CDN can briefly increase the load on the origin server instead of reducing it. Fast responses from the CDN encourage Googlebot to crawl more, while the new cache is still empty, so many of those requests fall through to the origin.</p>
+<p>The post suggests three precautions: let verified crawlers through any bot protection, warm the cache with your most important URLs before switching, and, if the origin still struggles, return a 429 or 503 status for a short period.</p>
+<h2>Why it matters</h2>
+<p>A CDN migration is usually treated as a pure performance win. This is a reminder to check two things first: that bot protection does not challenge or block Googlebot, and that the origin can cope with a short burst of crawling. According to Google, blocking verified crawlers can cause pages to drop out of Search.</p>
+      <p class="source-link">Source: <a href="https://developers.google.com/search/blog/2026/11/crawling-cdn">Moving to a CDN without overwhelming your origin (or blocking Googlebot)</a></p>
+      <p class="back-link"><a href="../../updates/">All updates</a></p>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>Hosein Dodangeh · Built with hand-written HTML and CSS.</p>
+  </footer>
+</body>
+</html>
