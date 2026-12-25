@@ -3,6 +3,7 @@
 from datetime import date
 from pathlib import Path
 import shutil
+from xml.sax.saxutils import escape
 
 import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -14,6 +15,20 @@ CONTENT_DIR = PROJECT_ROOT / "content"
 OUTPUT_DIR = PROJECT_ROOT / "docs"
 
 SITE_NAME = "SEO Knowledge Hub"
+# The public address on GitHub Pages. Change this one line if the address changes.
+SITE_URL = "https://hoseindodangeh1996-cpu.github.io/seo-knowledge-hub/"
+SITE_PATH = "/seo-knowledge-hub/"
+
+HOME_DESCRIPTION = (
+    "Short, sourced news about SEO and AI search, plus the Python automation "
+    "behind it, by Hosein Dodangeh."
+)
+UPDATES_DESCRIPTION = (
+    "Short, sourced summaries of SEO and AI search news, with a note on why each one matters."
+)
+
+# Every public page adds itself here while the site is built: (url, lastmod).
+sitemap_entries = []
 
 REQUIRED_UPDATE_FIELDS = [
     "title",
@@ -60,10 +75,24 @@ def load_markdown(path):
     return meta, body
 
 
-def write_page(env, template_name, output_path, **context):
+def page_url(output_path):
+    """The public address of a built file, e.g. .../updates/ for updates/index.html."""
+    relative = output_path.relative_to(OUTPUT_DIR).as_posix()
+    if relative == "index.html":
+        relative = ""
+    elif relative.endswith("/index.html"):
+        relative = relative[: -len("index.html")]
+    return SITE_URL + relative
+
+
+def write_page(env, template_name, output_path, in_sitemap=True, lastmod=None, root=None, **context):
     """Render one template to one HTML file."""
     depth = len(output_path.relative_to(OUTPUT_DIR).parts) - 1
-    context["root"] = "../" * depth
+    context["root"] = "../" * depth if root is None else root
+    context.setdefault("og_type", "website")
+    if in_sitemap:
+        context["canonical"] = page_url(output_path)
+        sitemap_entries.append((context["canonical"], lastmod))
     html = env.get_template(template_name).render(**context)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(html, encoding="utf-8")
@@ -125,7 +154,9 @@ def build_updates(env):
         env,
         "updates.html",
         OUTPUT_DIR / "updates" / "index.html",
+        lastmod=updates[0]["published"] if updates else None,
         title=f"SEO Knowledge & Updates · {SITE_NAME}",
+        description=UPDATES_DESCRIPTION,
         updates=updates,
     )
     for update in updates:
@@ -133,10 +164,46 @@ def build_updates(env):
             env,
             "update.html",
             OUTPUT_DIR / "updates" / update["slug"] / "index.html",
+            lastmod=update["published"],
             title=f"{update['title']} · {SITE_NAME}",
             description=update["description"],
+            og_type="article",
             update=update,
         )
+
+
+def build_not_found(env):
+    """Build the 404 page GitHub Pages shows for unknown addresses.
+
+    It can be shown at any depth, so its links start from the site path
+    instead of using ../ steps.
+    """
+    write_page(
+        env,
+        "404.html",
+        OUTPUT_DIR / "404.html",
+        in_sitemap=False,
+        root=SITE_PATH,
+        title=f"Page not found · {SITE_NAME}",
+        noindex=True,
+    )
+
+
+def write_sitemap():
+    """Write sitemap.xml from the pages built in this run."""
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for url, lastmod in sitemap_entries:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{escape(url)}</loc>")
+        if lastmod:
+            lines.append(f"    <lastmod>{escape(lastmod)}</lastmod>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    (OUTPUT_DIR / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"built docs/sitemap.xml ({len(sitemap_entries)} pages)")
 
 
 def main():
@@ -144,9 +211,12 @@ def main():
     clean_output()
     copy_static()
     (OUTPUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
-    write_page(env, "home.html", OUTPUT_DIR / "index.html", title=SITE_NAME)
+    sitemap_entries.clear()
+    write_page(env, "home.html", OUTPUT_DIR / "index.html", title=SITE_NAME, description=HOME_DESCRIPTION)
     build_pages(env)
     build_updates(env)
+    build_not_found(env)
+    write_sitemap()
     print("done")
 
 
