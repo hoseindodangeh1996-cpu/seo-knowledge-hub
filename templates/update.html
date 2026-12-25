@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <article class="page update">
+      <p class="kicker">{{ update.type }} · {{ update.source }} · <time datetime="{{ update.published }}">{{ update.published_label }}</time></p>
+      <h1>{{ update.title }}</h1>
+      {{ update.body | safe }}
+      <p class="source-link">Source: <a href="{{ update.source_url }}">{{ update.source_title }}</a></p>
+      <p class="back-link"><a href="{{ root }}updates/">All updates</a></p>
+    </article>
+{% endblock %}

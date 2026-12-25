@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="intro">
+      <h1>SEO Knowledge &amp; Updates</h1>
+      <p class="lead">Short, sourced summaries of SEO news and research, with a note on why each one matters.</p>
+    </section>
+
+    <section aria-label="All updates">
+      <ul class="update-list">
+        {% for update in updates %}
+        <li>
+          <p class="kicker">{{ update.type }} · {{ update.source }} · <time datetime="{{ update.published }}">{{ update.published_label }}</time></p>
+          <h2><a href="{{ root }}updates/{{ update.slug }}/">{{ update.title }}</a></h2>
+          <p>{{ update.description }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+{% endblock %}
