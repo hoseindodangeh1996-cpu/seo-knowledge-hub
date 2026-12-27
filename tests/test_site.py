@@ -16,7 +16,8 @@ CSS = PROJECT_ROOT / "static" / "css" / "main.css"
 
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "path", "circle"}
 
-pages = sorted(DOCS.rglob("*.html")) if DOCS.exists() else []
+# Search Console verification files are plain text, not pages.
+pages = sorted(p for p in DOCS.rglob("*.html") if not p.name.startswith("google")) if DOCS.exists() else []
 public_pages = [page for page in pages if page.name != "404.html"]
 
 if not pages:
@@ -194,3 +195,8 @@ def theme_colors(block_start):
 def test_text_colors_meet_wcag_aa(theme, name):
     colors = theme_colors(theme)
     assert contrast(colors[name], colors["bg"]) >= 4.5
+
+
+def test_search_console_file_is_at_site_root():
+    for source in (PROJECT_ROOT / "site_root").glob("google*.html"):
+        assert (DOCS / source.name).read_text() == source.read_text()

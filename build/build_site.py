@@ -11,6 +11,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = PROJECT_ROOT / "templates"
 STATIC_DIR = PROJECT_ROOT / "static"
+# Files copied as-is to the site root, such as the Google Search Console check.
+SITE_ROOT_DIR = PROJECT_ROOT / "site_root"
 CONTENT_DIR = PROJECT_ROOT / "content"
 OUTPUT_DIR = PROJECT_ROOT / "docs"
 
@@ -65,6 +67,8 @@ def clean_output():
 def copy_static():
     """Copy CSS, JavaScript and images into the build unchanged."""
     shutil.copytree(STATIC_DIR, OUTPUT_DIR / "static")
+    if SITE_ROOT_DIR.exists():
+        shutil.copytree(SITE_ROOT_DIR, OUTPUT_DIR, dirs_exist_ok=True)
 
 
 def load_markdown(path):
