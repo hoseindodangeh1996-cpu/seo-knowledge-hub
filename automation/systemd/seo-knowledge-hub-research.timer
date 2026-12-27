@@ -1,0 +1,11 @@
+[Unit]
+Description=Run seo-knowledge-hub research every day
+
+[Timer]
+OnCalendar=*-*-* 09:00:00
+# If the computer was off at 09:00, run once at the next start.
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

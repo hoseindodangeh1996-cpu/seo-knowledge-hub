@@ -1,0 +1,11 @@
+[Unit]
+Description=Find new SEO and AI news and save drafts (seo-knowledge-hub)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/PycharmProjects/seo-knowledge-hub
+ExecStart=%h/PycharmProjects/seo-knowledge-hub/.venv/bin/python automation/collect.py
+# collect.py writes its own log to research.log
+StandardOutput=null
