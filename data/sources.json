@@ -91,6 +91,85 @@
       "kind": "rss",
       "url": "https://www.semrush.com/blog/feed/",
       "type": "Commentary"
+    },
+    {
+      "name": "Search Engine Roundtable",
+      "kind": "rss",
+      "url": "https://www.seroundtable.com/index.xml",
+      "type": "Commentary"
+    },
+    {
+      "name": "SE Ranking Blog",
+      "kind": "rss",
+      "url": "https://seranking.com/blog/feed/",
+      "type": "Commentary"
+    },
+    {
+      "name": "Yoast SEO Blog",
+      "kind": "rss",
+      "url": "https://yoast.com/feed/",
+      "type": "Commentary"
+    },
+    {
+      "name": "Majestic Blog",
+      "kind": "rss",
+      "url": "https://blog.majestic.com/feed/",
+      "type": "Commentary"
+    },
+    {
+      "name": "PPC Land",
+      "kind": "rss",
+      "url": "https://ppc.land/rss/",
+      "type": "Commentary",
+      "max_items": 3
+    },
+    {
+      "name": "Google Ads & Commerce Blog",
+      "kind": "rss",
+      "url": "https://blog.google/products/ads-commerce/rss/",
+      "type": "Official"
+    },
+    {
+      "name": "The Verge AI",
+      "kind": "rss",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "type": "Commentary",
+      "max_items": 3
+    },
+    {
+      "name": "TechCrunch AI",
+      "kind": "rss",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "type": "Commentary",
+      "max_items": 3
+    },
+    {
+      "name": "Ars Technica AI",
+      "kind": "rss",
+      "url": "https://arstechnica.com/ai/feed/",
+      "type": "Commentary",
+      "max_items": 3
+    },
+    {
+      "name": "MIT Technology Review AI",
+      "kind": "rss",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "type": "Commentary",
+      "max_items": 3
+    },
+    {
+      "name": "Wired AI",
+      "kind": "rss",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "type": "Commentary",
+      "max_items": 3
+    },
+    {
+      "name": "The Decoder",
+      "kind": "rss",
+      "url": "https://the-decoder.com/feed/",
+      "type": "Commentary",
+      "max_items": 3
     }
   ]
 }
