@@ -16,7 +16,9 @@
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/main.css">
   <script src="static/js/theme.js"></script>
-  
+  <link rel="stylesheet" href="static/css/home.css">
+  <script src="static/js/clock.js" defer></script>
+  <script src="static/js/home.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "author": {"@type": "Person", "name": "Hosein Dodangeh", "url": "https://hoseindodangeh1996-cpu.github.io/seo-knowledge-hub/about/"}, "inLanguage": "en", "name": "SEO Knowledge Hub", "url": "https://hoseindodangeh1996-cpu.github.io/seo-knowledge-hub/"}</script>
 </head>
 <body id="top" class="page-home">
@@ -50,17 +52,273 @@
 
   <main id="main">
     
-    <section class="row hero">
-      <p class="kicker">Hosein Dodangeh · Yerevan</p>
-      <h1>Junior SEO who <em>builds Python tools</em>.</h1>
-      <div class="hero-main">
+    <div class="hero">
+      <section class="hero-copy">
+        <div class="identity">
+  <span class="avatar" aria-hidden="true">HD</span>
+  <div>
+    <p class="name">Hosein Dodangeh</p>
+    <p class="meta">Yerevan<span class="clock" hidden> · <span class="visually-hidden">local time </span><time></time></span></p>
+  </div>
+</div>
+        <p class="state"><span class="mark is-progress" aria-hidden="true"></span>Looking for a junior role</p>
+        <h1>Junior SEO who builds <span class="underline">Python tools.</span></h1>
         <p class="lead">I'm looking for a junior role in SEO, link building or Python automation. I built this site to show how I work.</p>
-        <p>It collects SEO and AI search news and documents my projects. I mark what is done, in progress or only planned.</p>
         <p class="actions">
           <a class="button" href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">Message me on LinkedIn</a>
-          <a href="https://github.com/hoseindodangeh1996-cpu">View my GitHub</a>
-          <a href="updates/">Read the updates</a>
+          <a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a>
+          <a href="updates/">Updates</a>
         </p>
+        <p class="muted">It collects SEO and AI search news and documents my projects. I mark what is done, in progress or only planned.</p>
+      </section>
+
+      <section class="search" aria-labelledby="search-title">
+        <div class="bar">
+          <h2 id="search-title">Search my updates</h2>
+          <button class="control" type="button" hidden>Pause</button>
+        </div>
+        <p class="query"><span class="query-text">latest</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="chips" role="group" aria-label="Example searches" hidden>
+          
+          <button type="button" aria-pressed="true">Latest</button>
+          
+          <button type="button" aria-pressed="false">chatgpt</button>
+          
+          <button type="button" aria-pressed="false">search console</button>
+          
+          <button type="button" aria-pressed="false">google ads</button>
+          
+          <button type="button" aria-pressed="false">ai overviews</button>
+          
+        </div>
+        <p class="meta result-count">18 updates, newest first</p>
+        <p class="visually-hidden" role="status"></p>
+        <ol id="results">
+          <li class="serp">
+            <p class="serp-path">updates › anthropic-says-it-shared-claude-chat-titles-and-page-urls-wi</p>
+            <p class="serp-title"><a href="updates/anthropic-says-it-shared-claude-chat-titles-and-page-urls-wi/">Anthropic says it shared Claude chat titles and page URLs with a fraud vendor</a></p>
+            <p class="serp-meta">1 Jan 2027 · The Decoder · Commentary</p>
+          </li>
+          <li class="serp">
+            <p class="serp-path">updates › openai-s-desktop-app-sent-local-code-to-its-servers-even-wit</p>
+            <p class="serp-title"><a href="updates/openai-s-desktop-app-sent-local-code-to-its-servers-even-wit/">OpenAI&#39;s desktop app sent local code to its servers even with telemetry off</a></p>
+            <p class="serp-meta">1 Jan 2027 · The Decoder · Commentary</p>
+          </li>
+          <li class="serp">
+            <p class="serp-path">updates › chatgpt-ads-can-no-longer-send-people-to-instagram-or-chat-a</p>
+            <p class="serp-title"><a href="updates/chatgpt-ads-can-no-longer-send-people-to-instagram-or-chat-a/">ChatGPT ads can no longer send people to Instagram or chat apps</a></p>
+            <p class="serp-meta">31 Dec 2026 · Search Engine Roundtable · Commentary</p>
+          </li>
+          <li class="serp">
+            <p class="serp-path">updates › google-s-ai-tracking-tag-is-showing-up-in-chatgpt-citations</p>
+            <p class="serp-title"><a href="updates/google-s-ai-tracking-tag-is-showing-up-in-chatgpt-citations/">Google&#39;s AI tracking tag is showing up in ChatGPT citations</a></p>
+            <p class="serp-meta">31 Dec 2026 · Search Engine Roundtable · Commentary</p>
+          </li>
+          <li class="serp">
+            <p class="serp-path">updates › mueller-on-cleaning-up-100-000-ai-pages-noindex-and-404-both</p>
+            <p class="serp-title"><a href="updates/mueller-on-cleaning-up-100-000-ai-pages-noindex-and-404-both/">Mueller on cleaning up 100,000 AI pages: noindex and 404 both work</a></p>
+            <p class="serp-meta">31 Dec 2026 · Search Engine Roundtable · Commentary</p>
+          </li>
+        </ol>
+        <p class="all"><a href="updates/">All 18 updates <span aria-hidden="true">→</span></a></p>
+        <script type="application/json" id="search-data">{"items": [{"date": "1 Jan 2027", "slug": "anthropic-says-it-shared-claude-chat-titles-and-page-urls-wi", "source": "The Decoder", "title": "Anthropic says it shared Claude chat titles and page URLs with a fraud vendor", "type": "Commentary"}, {"date": "1 Jan 2027", "slug": "openai-s-desktop-app-sent-local-code-to-its-servers-even-wit", "source": "The Decoder", "title": "OpenAI\u0027s desktop app sent local code to its servers even with telemetry off", "type": "Commentary"}, {"date": "31 Dec 2026", "slug": "chatgpt-ads-can-no-longer-send-people-to-instagram-or-chat-a", "source": "Search Engine Roundtable", "title": "ChatGPT ads can no longer send people to Instagram or chat apps", "type": "Commentary"}, {"date": "31 Dec 2026", "slug": "google-s-ai-tracking-tag-is-showing-up-in-chatgpt-citations", "source": "Search Engine Roundtable", "title": "Google\u0027s AI tracking tag is showing up in ChatGPT citations", "type": "Commentary"}, {"date": "31 Dec 2026", "slug": "mueller-on-cleaning-up-100-000-ai-pages-noindex-and-404-both", "source": "Search Engine Roundtable", "title": "Mueller on cleaning up 100,000 AI pages: noindex and 404 both work", "type": "Commentary"}, {"date": "25 Dec 2026", "slug": "openai-explains-how-chatgpt-search-ranks-web-results", "source": "OpenAI Help Center", "title": "OpenAI explains how ChatGPT search ranks web results", "type": "Official"}, {"date": "29 Dec 2026", "slug": "google-s-2026-search-central-recap-the-year-in-one-list", "source": "Google Search Central Blog", "title": "Google\u0027s 2026 Search Central recap: the year in one list", "type": "Official"}, {"date": "9 Dec 2026", "slug": "search-console-api-ai-data", "source": "Google Search Central Blog", "title": "AI search data is now available in the Search Console API", "type": "Official"}, {"date": "1 Dec 2026", "slug": "google-ai-search-visibility-advice", "source": "Google Search Central Blog", "title": "Google\u0027s advice on being visible in AI Overviews and AI Mode", "type": "Official"}, {"date": "1 Dec 2026", "slug": "search-console-ai-clicks", "source": "Google Search Central Blog", "title": "Search Console now shows clicks from AI Overviews and AI Mode", "type": "Official"}, {"date": "30 Dec 2026", "slug": "google-ads-will-pause-whole-accounts-that-run-restricted-ads", "source": "Search Engine Journal", "title": "Google Ads will pause whole accounts that run restricted ads without certification", "type": "Commentary"}, {"date": "24 Dec 2026", "slug": "gemini-can-now-pause-google-ads-campaigns-and-change-budgets", "source": "Google Ads Help", "title": "Gemini can now pause Google Ads campaigns and change budgets from chat", "type": "Official"}, {"date": "3 Jun 2026", "slug": "google-ai-search-controls", "source": "Google Search Blog", "title": "Google adds a way for sites to opt out of AI Overviews and AI Mode", "type": "Official"}], "queries": [{"count": 18, "ids": [0, 1, 2, 3, 4], "q": "latest"}, {"count": 4, "ids": [1, 2, 3, 5], "q": "chatgpt"}, {"count": 6, "ids": [4, 6, 7, 8, 9], "q": "search console"}, {"count": 2, "ids": [10, 11], "q": "google ads"}, {"count": 4, "ids": [7, 8, 9, 12], "q": "ai overviews"}]}</script>
+      </section>
+    </div>
+
+    <ul class="numbers">
+      <li><strong>23</strong> sources checked daily</li>
+      <li><strong>18</strong> updates published</li>
+      <li><strong>1 Jan 2027</strong> newest source date</li>
+    </ul>
+
+    <section class="band" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">Where the news comes from</h2>
+      <p class="band-lead">A script checks 23 sources daily. Summaries are drafted with AI help, and I check and approve each one. Tests run before it goes live.</p>
+      
+      <div class="pipeline" style="--mid: 276px">
+        <ul class="sources" aria-label="Sources">
+          
+          <li>Google Search Central Blog</li>
+          
+          <li>Google Search Blog</li>
+          
+          <li>Bing Webmaster Blog</li>
+          
+          <li>OpenAI News</li>
+          
+          <li>Anthropic News</li>
+          
+          <li>Google AI Blog</li>
+          
+          <li>Google DeepMind Blog</li>
+          
+          <li>Search Engine Journal</li>
+          
+          <li>Ahrefs Blog</li>
+          
+          <li>Moz Blog</li>
+          
+          <li>Semrush Blog</li>
+          
+          <li>Search Engine Roundtable</li>
+          
+          <li>SE Ranking Blog</li>
+          
+          <li>Yoast SEO Blog</li>
+          
+          <li>Majestic Blog</li>
+          
+          <li>PPC Land</li>
+          
+          <li>Google Ads &amp; Commerce Blog</li>
+          
+          <li>The Verge AI</li>
+          
+          <li>TechCrunch AI</li>
+          
+          <li>Ars Technica AI</li>
+          
+          <li>MIT Technology Review AI</li>
+          
+          <li>Wired AI</li>
+          
+          <li>The Decoder</li>
+          
+        </ul>
+        <svg class="fan" viewBox="0 0 200 552" height="552" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path pathLength="1" style="--i:0" d="M0 12C100 12 100 276 200 276"/>
+          <path pathLength="1" style="--i:1" d="M0 36C100 36 100 276 200 276"/>
+          <path pathLength="1" style="--i:2" d="M0 60C100 60 100 276 200 276"/>
+          <path pathLength="1" style="--i:3" d="M0 84C100 84 100 276 200 276"/>
+          <path pathLength="1" style="--i:4" d="M0 108C100 108 100 276 200 276"/>
+          <path pathLength="1" style="--i:5" d="M0 132C100 132 100 276 200 276"/>
+          <path pathLength="1" style="--i:6" d="M0 156C100 156 100 276 200 276"/>
+          <path pathLength="1" style="--i:7" d="M0 180C100 180 100 276 200 276"/>
+          <path pathLength="1" style="--i:8" d="M0 204C100 204 100 276 200 276"/>
+          <path pathLength="1" style="--i:9" d="M0 228C100 228 100 276 200 276"/>
+          <path pathLength="1" style="--i:10" d="M0 252C100 252 100 276 200 276"/>
+          <path pathLength="1" style="--i:11" d="M0 276C100 276 100 276 200 276"/>
+          <path pathLength="1" style="--i:12" d="M0 300C100 300 100 276 200 276"/>
+          <path pathLength="1" style="--i:13" d="M0 324C100 324 100 276 200 276"/>
+          <path pathLength="1" style="--i:14" d="M0 348C100 348 100 276 200 276"/>
+          <path pathLength="1" style="--i:15" d="M0 372C100 372 100 276 200 276"/>
+          <path pathLength="1" style="--i:16" d="M0 396C100 396 100 276 200 276"/>
+          <path pathLength="1" style="--i:17" d="M0 420C100 420 100 276 200 276"/>
+          <path pathLength="1" style="--i:18" d="M0 444C100 444 100 276 200 276"/>
+          <path pathLength="1" style="--i:19" d="M0 468C100 468 100 276 200 276"/>
+          <path pathLength="1" style="--i:20" d="M0 492C100 492 100 276 200 276"/>
+          <path pathLength="1" style="--i:21" d="M0 516C100 516 100 276 200 276"/>
+          <path pathLength="1" style="--i:22" d="M0 540C100 540 100 276 200 276"/>
+        </svg>
+        <ol class="stations">
+          <li><code>collect.py</code></li>
+          <li><code>drafts/</code></li>
+          <li class="person"><strong>My review</strong><span>I check and approve each one</span></li>
+          <li><code>publish.py</code><span>tests run first</span></li>
+          <li><strong>GitHub Pages</strong></li>
+        </ol>
+      </div>
+    </section>
+
+    
+    <section class="console" aria-labelledby="run-title">
+      <div class="bar">
+        <h2 id="run-title">A real run of the script</h2>
+        <button class="control" type="button" hidden>Pause</button>
+      </div>
+      <p class="console-note">Log of the run on 1 January 2027. Replayed, not live.</p>
+      <pre tabindex="0" aria-label="Log of one run of collect.py"><span class="line"><span class="dim">17:04:22</span> Google Search Central Blog: 10 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:23</span> Google Search Blog: 20 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:25</span> Bing Webmaster Blog: 10 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:25</span> OpenAI News: 1492 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:26</span> Anthropic News: 291 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:26</span> Google AI Blog: 20 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:27</span> Google DeepMind Blog: 100 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:27</span> Search Engine Journal: 20 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:28</span> Ahrefs Blog: 10 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:28</span> Moz Blog: 10 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:29</span> Semrush Blog: 20 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:30</span> Search Engine Roundtable: 15 items, <span class="ok">5 new</span></span><span class="line"><span class="dim">17:04:31</span> SE Ranking Blog: 15 items, <span class="ok">5 new</span></span><span class="line"><span class="dim">17:04:31</span> Yoast SEO Blog: 20 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:32</span> Majestic Blog: 10 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:32</span> PPC Land: 100 items, <span class="ok">3 new</span><span class="dim">, 91 older left for later</span></span><span class="line"><span class="dim">17:04:32</span> Google Ads &amp; Commerce Blog: 20 items, <span class="ok">0 new</span></span><span class="line"><span class="dim">17:04:33</span> The Verge AI: 10 items, <span class="ok">3 new</span><span class="dim">, 1 older left for later</span></span><span class="line"><span class="dim">17:04:33</span> TechCrunch AI: 20 items, <span class="ok">3 new</span><span class="dim">, 11 older left for later</span></span><span class="line"><span class="dim">17:04:34</span> Ars Technica AI: 20 items, <span class="ok">3 new</span><span class="dim">, 11 older left for later</span></span><span class="line"><span class="dim">17:04:34</span> MIT Technology Review AI: 10 items, <span class="ok">3 new</span><span class="dim">, 1 older left for later</span></span><span class="line"><span class="dim">17:04:35</span> Wired AI: 10 items, <span class="ok">3 new</span><span class="dim">, 1 older left for later</span></span><span class="line"><span class="dim">17:04:35</span> The Decoder: 10 items, <span class="ok">3 new</span><span class="dim">, 1 older left for later</span></span><span class="line"><span class="dim">17:04:35</span> done: 31 new drafts, 0 sources failed</span></pre>
+    </section>
+    
+
+    
+    <section class="band" aria-labelledby="journey-title">
+      <h2 id="journey-title">How one story gets published</h2>
+      <div class="journey">
+        <div class="rail" aria-hidden="true">
+          <span class="progress"></span>
+          <ol>
+            <li class="is-active">Found</li>
+            <li>Draft</li>
+            <li class="person">Review</li>
+            <li>Live</li>
+          </ol>
+        </div>
+        <ol class="cards">
+          <li class="card is-active">
+            <h3>1. Found</h3>
+            <p class="meta">Google Search Central Blog</p>
+            <p><a href="https://developers.google.com/search/blog/2026/12/thank-you-2026">Thank you, 2026! (With extra confetti and rubber chickens!)</a></p>
+          </li>
+          <li class="card">
+            <h3>2. Draft</h3>
+            <p class="meta">What a new draft looks like</p>
+            <pre>Title: TODO: write our own headline
+Published: 2026-12-29
+Type: Official
+Source: Google Search Central Blog
+Source_Title: Thank you, 2026! (With extra confetti and rubber chickens!)
+Source_URL: https://developers.google.com/search/blog/2026/12/thank-you-2026
+Tags:
+Description: TODO: one sentence in our own words.
+
+TODO: Read the original article and write a short summary in our own words.
+
+## Why it matters
+
+TODO
+</pre>
+          </li>
+          <li class="card person">
+            <h3>3. Review</h3>
+            <p class="card-title">Google&#39;s 2026 Search Central recap: the year in one list</p>
+            <p>Google&#39;s Search Central team looks back at 2026: AI reports in Search Console, new AI and crawling docs, Favorites and a shared AI training control.</p>
+          </li>
+          <li class="card">
+            <h3>4. Live</h3>
+            <p class="meta">Source published <time datetime="2026-12-29">29 December 2026</time></p>
+            <p><a href="updates/google-s-2026-search-central-recap-the-year-in-one-list/">Read the published update</a></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    
+
+    <section class="band" aria-labelledby="sections-title">
+      <h2 id="sections-title">What's on this site</h2>
+      <ul class="tiles">
+        
+        <li class="is-live">
+          <p class="state"><span class="mark is-live" aria-hidden="true"></span>Live</p>
+          <h3><a href="updates/">SEO Knowledge &amp; Updates</a></h3>
+          <p class="muted">Short summaries of SEO and AI search news, with sources and why each one matters.</p>
+        </li>
+        
+        <li class="is-live">
+          <p class="state"><span class="mark is-live" aria-hidden="true"></span>Live</p>
+          <h3><a href="automation/">Automation Lab</a></h3>
+          <p class="muted">The Python script and publishing steps behind the news, and their limits.</p>
+        </li>
+        
+        <li class="is-progress">
+          <p class="state"><span class="mark is-progress" aria-hidden="true"></span>In progress</p>
+          <h3><a href="projects/">Projects</a></h3>
+          <p class="muted">What I built, what I learned and what is still in progress.</p>
+        </li>
+        
+        <li class="is-planned">
+          <p class="state"><span class="mark is-planned" aria-hidden="true"></span>Planned</p>
+          <h3><a href="link-building/">Link Building &amp; Outreach</a></h3>
+          <p class="muted">My planned research process. No client work or sample report yet.</p>
+        </li>
+        
+      </ul>
+    </section>
+
+    <section class="band close" aria-labelledby="role-title">
+      <div>
+        <h2 id="role-title">Looking for a junior role</h2>
+        <p class="actions"><a class="button" href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">Message me on LinkedIn</a></p>
       </div>
       <dl class="facts">
         <dt>Looking for</dt>
@@ -72,97 +330,18 @@
       </dl>
     </section>
 
-    <section class="row home-section" aria-labelledby="latest-title">
-      <h2 id="latest-title">Latest updates</h2>
-      <div>
-        <ul class="log">
-          
-<li>
-  <time class="meta" datetime="2027-01-01">1 Jan</time>
-  <div>
-    <h3><a href="updates/anthropic-says-it-shared-claude-chat-titles-and-page-urls-wi/">Anthropic says it shared Claude chat titles and page URLs with a fraud vendor</a></h3>
-    <p class="meta">The Decoder</p>
-  </div>
-</li>
-
-<li>
-  <time class="meta" datetime="2027-01-01">1 Jan</time>
-  <div>
-    <h3><a href="updates/openai-s-desktop-app-sent-local-code-to-its-servers-even-wit/">OpenAI&#39;s desktop app sent local code to its servers even with telemetry off</a></h3>
-    <p class="meta">The Decoder</p>
-  </div>
-</li>
-
-<li>
-  <time class="meta" datetime="2026-12-31">31 Dec</time>
-  <div>
-    <h3><a href="updates/chatgpt-ads-can-no-longer-send-people-to-instagram-or-chat-a/">ChatGPT ads can no longer send people to Instagram or chat apps</a></h3>
-    <p class="meta">Search Engine Roundtable</p>
-  </div>
-</li>
-
-<li>
-  <time class="meta" datetime="2026-12-31">31 Dec</time>
-  <div>
-    <h3><a href="updates/google-s-ai-tracking-tag-is-showing-up-in-chatgpt-citations/">Google&#39;s AI tracking tag is showing up in ChatGPT citations</a></h3>
-    <p class="meta">Search Engine Roundtable</p>
-  </div>
-</li>
-
-<li>
-  <time class="meta" datetime="2026-12-31">31 Dec</time>
-  <div>
-    <h3><a href="updates/mueller-on-cleaning-up-100-000-ai-pages-noindex-and-404-both/">Mueller on cleaning up 100,000 AI pages: noindex and 404 both work</a></h3>
-    <p class="meta">Search Engine Roundtable</p>
-  </div>
-</li>
-
-        </ul>
-        <p><a href="updates/">All 18 updates</a></p>
-      </div>
-    </section>
-
-    <section class="row home-section" aria-labelledby="sections-title">
-      <h2 id="sections-title">What's on this site</h2>
-      <ul class="section-list">
-        <li>
-          <h3><a href="updates/">SEO Knowledge &amp; Updates</a></h3>
-          <p>Short summaries of SEO and AI search news, with sources and why each one matters.</p>
-        </li>
-        <li>
-          <h3><a href="automation/">Automation Lab</a></h3>
-          <p>The Python script and publishing steps behind the news, and their limits.</p>
-        </li>
-        <li>
-          <h3><a href="projects/">Projects</a></h3>
-          <p>What I built, what I learned and what is still in progress.</p>
-        </li>
-        <li>
-          <h3><a href="link-building/">Link Building &amp; Outreach</a></h3>
-          <p>My planned research process. No client work or sample report yet.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="row home-section" aria-labelledby="how-title">
-      <h2 id="how-title">How this site works</h2>
-      <ul class="steps">
-        <li><strong>Collect:</strong> a script checks 23 sources daily.</li>
-        <li><strong>Review:</strong> summaries are drafted with AI help, and I check and approve each one.</li>
-        <li><strong>Publish:</strong> tests run before it goes live.</li>
-      </ul>
-    </section>
-
   </main>
 
-  <footer class="row">
-    <p class="footer-name">Hosein Dodangeh</p>
-    <div>
+  <footer>
+    <div class="footer-row">
+      <p class="footer-name">Hosein Dodangeh</p>
       <ul class="inline-links">
         <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
         <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
       </ul>
-      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+    </div>
+    <div class="footer-row meta">
+      <p>Built with Python, Jinja2 and Markdown.</p>
       <p class="back-to-top"><a href="#top">Back to top</a></p>
     </div>
   </footer>

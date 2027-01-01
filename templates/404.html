@@ -2,21 +2,21 @@
 {% from "macros.html" import log_row %}
 
 {% block content %}
-    <div class="row title-row">
+    <div class="title-row">
       <p class="error-code" aria-hidden="true">404</p>
-      <div class="col-main">
-        <h1>Page not found</h1>
-        <p>We can't find that page. It may have moved.</p>
-        <p class="actions">
-          <a href="{{ root }}">Go to the home page</a>
-          <a href="{{ root }}updates/">Read the updates</a>
-        </p>
-      </div>
+      <h1>Page not found</h1>
+      <p>We can't find that page. It may have moved.</p>
+      <p class="actions">
+        <a href="{{ root }}">Go to the home page</a>
+        <a href="{{ root }}updates/">Read the updates</a>
+      </p>
     </div>
 
-    <section class="row home-section" aria-labelledby="latest-title">
-      <h2 id="latest-title">Latest updates</h2>
-      <ul class="log">
+    <section class="home-section" aria-labelledby="latest-title">
+      <div class="section-head">
+        <h2 id="latest-title">Latest updates</h2>
+      </div>
+      <ul class="log rows">
         {% for item in latest %}{{ log_row(item, root) }}{% endfor %}
       </ul>
     </section>

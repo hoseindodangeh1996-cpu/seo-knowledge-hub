@@ -50,10 +50,11 @@
 
   <main id="main">
     
+    <p class="up-link meta"><a href="../../updates/"><span aria-hidden="true">←</span> All updates</a></p>
     <article class="prose update">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>OpenAI explains how ChatGPT search ranks web results</h1>
+      <div class="title-row">
+        <h1>OpenAI explains how ChatGPT search ranks web results</h1>
+        <div class="update-intro">
           <p>OpenAI published a help page about how ChatGPT search picks and orders web results. It names three factors: relevance (how closely a page matches the topic), recency (how up to date the information is), and intent (how well a page helps with what the user wants to do). When ChatGPT uses other search providers, their ranking can also affect the order of links in the Sources panel.</p>
 <p>The page also explains personalization. ChatGPT may turn one prompt into several searches, and when Memory is on, remembered preferences can change both what it searches for and how it presents the answer. Location and earlier messages in the chat can matter too. For a cleaner check, OpenAI points to a Temporary Chat with personalization turned off.</p>
 <p>OpenAI's main search help page adds that sites must allow OAI-SearchBot to be eligible, and that placement in results is not guaranteed.</p>
@@ -86,12 +87,12 @@
     <nav class="pager" aria-label="More updates">
       
       <div>
-        <p class="meta">Newer</p>
+        <p class="meta"><span aria-hidden="true">←</span> Newer</p>
         <a href="../../updates/google-s-2026-search-central-recap-the-year-in-one-list/">Google&#39;s 2026 Search Central recap: the year in one list</a>
         </div>
       
       <div>
-        <p class="meta">Older</p>
+        <p class="meta">Older <span aria-hidden="true">→</span></p>
         <a href="../../updates/gemini-can-now-pause-google-ads-campaigns-and-change-budgets/">Gemini can now pause Google Ads campaigns and change budgets from chat</a>
         </div>
       
@@ -100,14 +101,16 @@
 
   </main>
 
-  <footer class="row">
-    <p class="footer-name">Hosein Dodangeh</p>
-    <div>
+  <footer>
+    <div class="footer-row">
+      <p class="footer-name">Hosein Dodangeh</p>
       <ul class="inline-links">
         <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
         <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
       </ul>
-      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+    </div>
+    <div class="footer-row meta">
+      <p>Built with Python, Jinja2 and Markdown.</p>
       <p class="back-to-top"><a href="#top">Back to top</a></p>
     </div>
   </footer>

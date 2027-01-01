@@ -50,10 +50,11 @@
 
   <main id="main">
     
+    <p class="up-link meta"><a href="../../updates/"><span aria-hidden="true">←</span> All updates</a></p>
     <article class="prose update">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>OpenAI&#39;s desktop app sent local code to its servers even with telemetry off</h1>
+      <div class="title-row">
+        <h1>OpenAI&#39;s desktop app sent local code to its servers even with telemetry off</h1>
+        <div class="update-intro">
           <p>According to two independent tests reported by The Decoder, OpenAI's desktop app for ChatGPT and Codex sent local code changes and the contents of new project files to an OpenAI analytics server in plain text. This happened even when users had turned off model training and local analytics.</p>
 <p>It only happened when the app was opened inside a Git project. In one test, typing "hi" was enough to trigger an upload, and the files sent included a local config file with strings that looked like API keys. Files listed in .gitignore were not sent. OpenAI has confirmed the bug and turned the feature off.</p>
         </div>
@@ -85,12 +86,12 @@
     <nav class="pager" aria-label="More updates">
       
       <div>
-        <p class="meta">Newer</p>
+        <p class="meta"><span aria-hidden="true">←</span> Newer</p>
         <a href="../../updates/anthropic-says-it-shared-claude-chat-titles-and-page-urls-wi/">Anthropic says it shared Claude chat titles and page URLs with a fraud vendor</a>
         </div>
       
       <div>
-        <p class="meta">Older</p>
+        <p class="meta">Older <span aria-hidden="true">→</span></p>
         <a href="../../updates/chatgpt-ads-can-no-longer-send-people-to-instagram-or-chat-a/">ChatGPT ads can no longer send people to Instagram or chat apps</a>
         </div>
       
@@ -99,14 +100,16 @@
 
   </main>
 
-  <footer class="row">
-    <p class="footer-name">Hosein Dodangeh</p>
-    <div>
+  <footer>
+    <div class="footer-row">
+      <p class="footer-name">Hosein Dodangeh</p>
       <ul class="inline-links">
         <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
         <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
       </ul>
-      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+    </div>
+    <div class="footer-row meta">
+      <p>Built with Python, Jinja2 and Markdown.</p>
       <p class="back-to-top"><a href="#top">Back to top</a></p>
     </div>
   </footer>

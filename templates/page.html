@@ -1,12 +1,14 @@
 {% extends "base.html" %}
+{% from "avatar.html" import identity %}
+
+{% block scripts %}{% if section == "about" %}<script src="{{ root }}static/js/clock.js" defer></script>{% endif %}{% endblock %}
 
 {% block content %}
     <article class="prose">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>{{ heading }}</h1>
-          {{ intro | safe }}
-        </div>
+      <div class="title-row">
+        {% if section == "about" %}{{ identity(root) }}{% endif %}
+        <h1>{{ heading }}</h1>
+        {{ intro | safe }}
       </div>
       {{ sections | safe }}
     </article>

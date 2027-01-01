@@ -50,10 +50,11 @@
 
   <main id="main">
     
+    <p class="up-link meta"><a href="../../updates/"><span aria-hidden="true">←</span> All updates</a></p>
     <article class="prose update">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>Google explains how to move to a CDN without a crawl spike</h1>
+      <div class="title-row">
+        <h1>Google explains how to move to a CDN without a crawl spike</h1>
+        <div class="update-intro">
           <p>Google's Search team warns that putting a site behind a CDN can briefly increase the load on the origin server instead of reducing it. Fast responses from the CDN encourage Googlebot to crawl more, while the new cache is still empty, so many of those requests fall through to the origin.</p>
 <p>The post suggests three precautions: let verified crawlers through any bot protection, warm the cache with your most important URLs before switching, and, if the origin still struggles, return a 429 or 503 status for a short period.</p>
         </div>
@@ -85,12 +86,12 @@
     <nav class="pager" aria-label="More updates">
       
       <div>
-        <p class="meta">Newer</p>
+        <p class="meta"><span aria-hidden="true">←</span> Newer</p>
         <a href="../../updates/search-console-ai-clicks/">Search Console now shows clicks from AI Overviews and AI Mode</a>
         </div>
       
       <div>
-        <p class="meta">Older</p>
+        <p class="meta">Older <span aria-hidden="true">→</span></p>
         <a href="../../updates/google-ai-training-control/">Google plans to support one shared AI training setting in robots.txt</a>
         </div>
       
@@ -99,14 +100,16 @@
 
   </main>
 
-  <footer class="row">
-    <p class="footer-name">Hosein Dodangeh</p>
-    <div>
+  <footer>
+    <div class="footer-row">
+      <p class="footer-name">Hosein Dodangeh</p>
       <ul class="inline-links">
         <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
         <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
       </ul>
-      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+    </div>
+    <div class="footer-row meta">
+      <p>Built with Python, Jinja2 and Markdown.</p>
       <p class="back-to-top"><a href="#top">Back to top</a></p>
     </div>
   </footer>

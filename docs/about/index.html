@@ -16,7 +16,7 @@
   <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../static/css/main.css">
   <script src="../static/js/theme.js"></script>
-  
+  <script src="../static/js/clock.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "address": {"@type": "PostalAddress", "addressCountry": "AM", "addressLocality": "Yerevan"}, "description": "Junior SEO learner in Yerevan", "name": "Hosein Dodangeh", "sameAs": ["https://www.linkedin.com/in/hosein-dodangeh-9603a52bb", "https://github.com/hoseindodangeh1996-cpu"], "url": "https://hoseindodangeh1996-cpu.github.io/seo-knowledge-hub/about/"}}</script>
 </head>
 <body id="top" class="page-about">
@@ -51,11 +51,16 @@
   <main id="main">
     
     <article class="prose">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>About</h1>
-          <p>I'm Hosein Dodangeh, based in Yerevan. I'm building a career in SEO by making things and seeing what happens.</p>
-        </div>
+      <div class="title-row">
+        <div class="identity">
+  <span class="avatar" aria-hidden="true">HD</span>
+  <div>
+    <p class="name">Hosein Dodangeh</p>
+    <p class="meta">Yerevan<span class="clock" hidden> · <span class="visually-hidden">local time </span><time></time></span></p>
+  </div>
+</div>
+        <h1>About</h1>
+        <p>I'm Hosein Dodangeh, based in Yerevan. I'm building a career in SEO by making things and seeing what happens.</p>
       </div>
       <section class="row block" id="where-i-am-right-now">
 <h2>Where I am right now</h2>
@@ -91,14 +96,16 @@
 
   </main>
 
-  <footer class="row">
-    <p class="footer-name">Hosein Dodangeh</p>
-    <div>
+  <footer>
+    <div class="footer-row">
+      <p class="footer-name">Hosein Dodangeh</p>
       <ul class="inline-links">
         <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
         <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
       </ul>
-      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+    </div>
+    <div class="footer-row meta">
+      <p>Built with Python, Jinja2 and Markdown.</p>
       <p class="back-to-top"><a href="#top">Back to top</a></p>
     </div>
   </footer>

@@ -50,10 +50,11 @@
 
   <main id="main">
     
+    <p class="up-link meta"><a href="../../updates/"><span aria-hidden="true">←</span> All updates</a></p>
     <article class="prose update">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>Google plans to support one shared AI training setting in robots.txt</h1>
+      <div class="title-row">
+        <h1>Google plans to support one shared AI training setting in robots.txt</h1>
+        <div class="update-intro">
           <p>Google says it plans to support a shared "policy token" in robots.txt. With it, a site owner can state an AI training preference once, for many AI providers, instead of writing a separate rule for each one.</p>
 <p>If the token opts out of training and the site does not name Google-Extended, Google will treat it as a Google-Extended opt-out. Google-Extended stays available as the Google-specific control. The work is based on an IETF draft, and Google expects to support it in 2027.</p>
         </div>
@@ -85,12 +86,12 @@
     <nav class="pager" aria-label="More updates">
       
       <div>
-        <p class="meta">Newer</p>
+        <p class="meta"><span aria-hidden="true">←</span> Newer</p>
         <a href="../../updates/google-cdn-crawling/">Google explains how to move to a CDN without a crawl spike</a>
         </div>
       
       <div>
-        <p class="meta">Older</p>
+        <p class="meta">Older <span aria-hidden="true">→</span></p>
         <a href="../../updates/google-ai-search-controls/">Google adds a way for sites to opt out of AI Overviews and AI Mode</a>
         </div>
       
@@ -99,14 +100,16 @@
 
   </main>
 
-  <footer class="row">
-    <p class="footer-name">Hosein Dodangeh</p>
-    <div>
+  <footer>
+    <div class="footer-row">
+      <p class="footer-name">Hosein Dodangeh</p>
       <ul class="inline-links">
         <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
         <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
       </ul>
-      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+    </div>
+    <div class="footer-row meta">
+      <p>Built with Python, Jinja2 and Markdown.</p>
       <p class="back-to-top"><a href="#top">Back to top</a></p>
     </div>
   </footer>

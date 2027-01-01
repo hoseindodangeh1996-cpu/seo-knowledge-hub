@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
+    <p class="up-link meta"><a href="{{ root }}updates/"><span aria-hidden="true">←</span> All updates</a></p>
     <article class="prose update">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>{{ update.title }}</h1>
+      <div class="title-row">
+        <h1>{{ update.title }}</h1>
+        <div class="update-intro">
           {{ intro | safe }}
         </div>
         <dl class="facts">
@@ -31,7 +32,7 @@
       {% for label, item in [("Newer", update.newer), ("Older", update.older)] %}
       <div>
         {%- if item %}
-        <p class="meta">{{ label }}</p>
+        <p class="meta">{% if label == "Newer" %}<span aria-hidden="true">←</span> Newer{% else %}Older <span aria-hidden="true">→</span>{% endif %}</p>
         <a href="{{ root }}updates/{{ item.slug }}/">{{ item.title }}</a>
         {% endif -%}
       </div>

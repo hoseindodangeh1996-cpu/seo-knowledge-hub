@@ -1,0 +1,18 @@
+{# Avatar, name and local time. Add a square static/avatar.jpg and rebuild to use a photo. #}
+{% macro avatar(root) -%}
+{%- if avatar_photo -%}
+<img class="avatar" src="{{ root }}static/avatar.jpg" alt="" width="64" height="64">
+{%- else -%}
+<span class="avatar" aria-hidden="true">HD</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro identity(root) -%}
+<div class="identity">
+  {{ avatar(root) }}
+  <div>
+    <p class="name">Hosein Dodangeh</p>
+    <p class="meta">Yerevan<span class="clock" hidden> · <span class="visually-hidden">local time </span><time></time></span></p>
+  </div>
+</div>
+{%- endmacro %}

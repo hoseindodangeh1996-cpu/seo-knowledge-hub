@@ -50,10 +50,11 @@
 
   <main id="main">
     
+    <p class="up-link meta"><a href="../../updates/"><span aria-hidden="true">←</span> All updates</a></p>
     <article class="prose update">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>Mueller: GitHub hosting and very competitive keywords can hold a new site back</h1>
+      <div class="title-row">
+        <h1>Mueller: GitHub hosting and very competitive keywords can hold a new site back</h1>
+        <div class="update-intro">
           <p>A site owner on Reddit asked why Search Console said it could not fetch their sitemap. The site was hosted on a github.io subdomain, and the sitemap was on a GitHub domain. Google's John Mueller answered with two problems.</p>
 <p>First, a lot of low-quality and questionable content is hosted on GitHub domains, so Google is more careful with what it finds there. He said a sitemap on such a domain might not be used or even read. Second, the site was trying to rank for "asbestos removal", a very competitive term, while the page was not really about that topic.</p>
 <p>Search Engine Journal adds that the old idea of a domain having built-in "authority" is outdated. Trust comes from what users think of a site, not from where it is hosted.</p>
@@ -86,12 +87,12 @@
     <nav class="pager" aria-label="More updates">
       
       <div>
-        <p class="meta">Newer</p>
+        <p class="meta"><span aria-hidden="true">←</span> Newer</p>
         <a href="../../updates/hackers-stole-code-from-two-gemini-4-models-and-the-fbi-is-r/">Hackers stole code from two Gemini 4 models, and the FBI is reportedly investigating</a>
         </div>
       
       <div>
-        <p class="meta">Older</p>
+        <p class="meta">Older <span aria-hidden="true">→</span></p>
         <a href="../../updates/google-s-2026-search-central-recap-the-year-in-one-list/">Google&#39;s 2026 Search Central recap: the year in one list</a>
         </div>
       
@@ -100,14 +101,16 @@
 
   </main>
 
-  <footer class="row">
-    <p class="footer-name">Hosein Dodangeh</p>
-    <div>
+  <footer>
+    <div class="footer-row">
+      <p class="footer-name">Hosein Dodangeh</p>
       <ul class="inline-links">
         <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
         <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
       </ul>
-      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+    </div>
+    <div class="footer-row meta">
+      <p>Built with Python, Jinja2 and Markdown.</p>
       <p class="back-to-top"><a href="#top">Back to top</a></p>
     </div>
   </footer>

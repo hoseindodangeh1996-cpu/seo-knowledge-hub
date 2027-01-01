@@ -50,10 +50,11 @@
 
   <main id="main">
     
+    <p class="up-link meta"><a href="../../updates/"><span aria-hidden="true">←</span> All updates</a></p>
     <article class="prose update">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>Anthropic says it shared Claude chat titles and page URLs with a fraud vendor</h1>
+      <div class="title-row">
+        <h1>Anthropic says it shared Claude chat titles and page URLs with a fraud vendor</h1>
+        <div class="update-intro">
           <p>Anthropic disclosed that it accidentally shared page URLs and the titles of Claude chats, projects and artifacts with Sift, a fraud detection company. Titles are usually short summaries written by Claude, but they can quote a prompt word for word, and some URLs may have contained prefilled prompts or search terms. In a few cases, location data from mobile devices may also have been collected.</p>
 <p>Anthropic says full conversations and API traffic were not shared. The issue affected Claude on the web and desktop, including Claude Code's web and desktop versions, from June 2024 to December 2026, but not the API or cloud platforms. Anthropic says it is fixing the issue, working with Sift to delete the data, and auditing what it shares with other vendors. It is the company's second recent data disclosure.</p>
         </div>
@@ -87,7 +88,7 @@
       <div></div>
       
       <div>
-        <p class="meta">Older</p>
+        <p class="meta">Older <span aria-hidden="true">→</span></p>
         <a href="../../updates/openai-s-desktop-app-sent-local-code-to-its-servers-even-wit/">OpenAI&#39;s desktop app sent local code to its servers even with telemetry off</a>
         </div>
       
@@ -96,14 +97,16 @@
 
   </main>
 
-  <footer class="row">
-    <p class="footer-name">Hosein Dodangeh</p>
-    <div>
+  <footer>
+    <div class="footer-row">
+      <p class="footer-name">Hosein Dodangeh</p>
       <ul class="inline-links">
         <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
         <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
       </ul>
-      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+    </div>
+    <div class="footer-row meta">
+      <p>Built with Python, Jinja2 and Markdown.</p>
       <p class="back-to-top"><a href="#top">Back to top</a></p>
     </div>
   </footer>

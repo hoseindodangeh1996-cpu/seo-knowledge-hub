@@ -50,10 +50,11 @@
 
   <main id="main">
     
+    <p class="up-link meta"><a href="../../updates/"><span aria-hidden="true">←</span> All updates</a></p>
     <article class="prose update">
-      <div class="row title-row">
-        <div class="col-main">
-          <h1>Mueller on cleaning up 100,000 AI pages: noindex and 404 both work</h1>
+      <div class="title-row">
+        <h1>Mueller on cleaning up 100,000 AI pages: noindex and 404 both work</h1>
+        <div class="update-intro">
           <p>A site owner published more than 100,000 template pages with very similar AI text, then tried to remove them with noindex. They also blocked Googlebot in robots.txt for a while, which stopped Google from seeing the noindex. Search Console still showed about 18,000 pages as "crawled, not indexed".</p>
 <p>Google's John Mueller answered on Bluesky. Both noindex and a 404 remove pages from Google's index. Pages listed as "crawled, not indexed" do not keep counting against the site, and Search Console is often slow to update that list. Blocking Googlebot is fine once most pages have dropped out.</p>
 <p>His main point: removing the weak pages is only half the job. The pages that stay need to be genuinely useful and different, or the site still will not do well.</p>
@@ -86,12 +87,12 @@
     <nav class="pager" aria-label="More updates">
       
       <div>
-        <p class="meta">Newer</p>
+        <p class="meta"><span aria-hidden="true">←</span> Newer</p>
         <a href="../../updates/google-s-ai-tracking-tag-is-showing-up-in-chatgpt-citations/">Google&#39;s AI tracking tag is showing up in ChatGPT citations</a>
         </div>
       
       <div>
-        <p class="meta">Older</p>
+        <p class="meta">Older <span aria-hidden="true">→</span></p>
         <a href="../../updates/google-ads-will-pause-whole-accounts-that-run-restricted-ads/">Google Ads will pause whole accounts that run restricted ads without certification</a>
         </div>
       
@@ -100,14 +101,16 @@
 
   </main>
 
-  <footer class="row">
-    <p class="footer-name">Hosein Dodangeh</p>
-    <div>
+  <footer>
+    <div class="footer-row">
+      <p class="footer-name">Hosein Dodangeh</p>
       <ul class="inline-links">
         <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
         <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
       </ul>
-      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+    </div>
+    <div class="footer-row meta">
+      <p>Built with Python, Jinja2 and Markdown.</p>
       <p class="back-to-top"><a href="#top">Back to top</a></p>
     </div>
   </footer>

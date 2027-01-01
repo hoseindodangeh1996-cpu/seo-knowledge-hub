@@ -1,18 +1,160 @@
 {% extends "base.html" %}
-{% from "macros.html" import log_row %}
+{% from "avatar.html" import identity %}
+
+{% block scripts %}<link rel="stylesheet" href="{{ root }}static/css/home.css">
+  <script src="{{ root }}static/js/clock.js" defer></script>
+  <script src="{{ root }}static/js/home.js" defer></script>{% endblock %}
 
 {% block content %}
-    <section class="row hero">
-      <p class="kicker">Hosein Dodangeh · Yerevan</p>
-      <h1>Junior SEO who <em>builds Python tools</em>.</h1>
-      <div class="hero-main">
+    <div class="hero">
+      <section class="hero-copy">
+        {{ identity(root) }}
+        <p class="state"><span class="mark is-progress" aria-hidden="true"></span>Looking for a junior role</p>
+        <h1>Junior SEO who builds <span class="underline">Python tools.</span></h1>
         <p class="lead">I'm looking for a junior role in SEO, link building or Python automation. I built this site to show how I work.</p>
-        <p>It collects SEO and AI search news and documents my projects. I mark what is done, in progress or only planned.</p>
         <p class="actions">
           <a class="button" href="{{ linkedin_url }}">Message me on LinkedIn</a>
-          <a href="{{ github_url }}">View my GitHub</a>
-          <a href="{{ root }}updates/">Read the updates</a>
+          <a href="{{ github_url }}">GitHub</a>
+          <a href="{{ root }}updates/">Updates</a>
         </p>
+        <p class="muted">It collects SEO and AI search news and documents my projects. I mark what is done, in progress or only planned.</p>
+      </section>
+
+      <section class="search" aria-labelledby="search-title">
+        <div class="bar">
+          <h2 id="search-title">Search my updates</h2>
+          <button class="control" type="button" hidden>Pause</button>
+        </div>
+        <p class="query"><span class="query-text">latest</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="chips" role="group" aria-label="Example searches" hidden>
+          {% for query in search.queries %}
+          <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ "Latest" if loop.first else query.q }}</button>
+          {% endfor %}
+        </div>
+        <p class="meta result-count">{{ total }} updates, newest first</p>
+        <p class="visually-hidden" role="status"></p>
+        <ol id="results">
+          {%- for id in search.queries[0].ids %}
+          {%- set item = search["items"][id] %}
+          <li class="serp">
+            <p class="serp-path">updates › {{ item.slug }}</p>
+            <p class="serp-title"><a href="{{ root }}updates/{{ item.slug }}/">{{ item.title }}</a></p>
+            <p class="serp-meta">{{ item.date }} · {{ item.source }} · {{ item.type }}</p>
+          </li>
+          {%- endfor %}
+        </ol>
+        <p class="all"><a href="{{ root }}updates/">All {{ total }} updates <span aria-hidden="true">→</span></a></p>
+        <script type="application/json" id="search-data">{{ search | tojson }}</script>
+      </section>
+    </div>
+
+    <ul class="numbers">
+      <li><strong>{{ source_names | length }}</strong> sources checked daily</li>
+      <li><strong>{{ total }}</strong> updates published</li>
+      <li><strong>{{ newest_date }}</strong> newest source date</li>
+    </ul>
+
+    <section class="band" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">Where the news comes from</h2>
+      <p class="band-lead">A script checks {{ source_names | length }} sources daily. Summaries are drafted with AI help, and I check and approve each one. Tests run before it goes live.</p>
+      {% set mid = 12 * (source_names | length) %}
+      <div class="pipeline" style="--mid: {{ mid }}px">
+        <ul class="sources" aria-label="Sources">
+          {% for name in source_names %}
+          <li>{{ name }}</li>
+          {% endfor %}
+        </ul>
+        <svg class="fan" viewBox="0 0 200 {{ mid * 2 }}" height="{{ mid * 2 }}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          {%- for name in source_names %}
+          <path pathLength="1" style="--i:{{ loop.index0 }}" d="M0 {{ 12 + 24 * loop.index0 }}C100 {{ 12 + 24 * loop.index0 }} 100 {{ mid }} 200 {{ mid }}"/>
+          {%- endfor %}
+        </svg>
+        <ol class="stations">
+          <li><code>collect.py</code></li>
+          <li><code>drafts/</code></li>
+          <li class="person"><strong>My review</strong><span>I check and approve each one</span></li>
+          <li><code>publish.py</code><span>tests run first</span></li>
+          <li><strong>GitHub Pages</strong></li>
+        </ol>
+      </div>
+    </section>
+
+    {% if log %}
+    <section class="console" aria-labelledby="run-title">
+      <div class="bar">
+        <h2 id="run-title">A real run of the script</h2>
+        <button class="control" type="button" hidden>Pause</button>
+      </div>
+      <p class="console-note">Log of the run on {{ log.date }}. Replayed, not live.</p>
+      <pre tabindex="0" aria-label="Log of one run of collect.py">
+        {%- for line in log.lines -%}
+        <span class="line"><span class="dim">{{ line.time }}</span> {{ line.name }}: {% if line.failed %}<span class="warn">failed</span>{% else %}{{ line["items"] }}{% if line.new %}, <span class="ok">{{ line.new }}</span>{% endif %}{% if line.older %}<span class="dim">{{ line.older }}</span>{% endif %}{% endif %}</span>
+        {%- endfor -%}
+      </pre>
+    </section>
+    {% endif %}
+
+    {% if story %}
+    <section class="band" aria-labelledby="journey-title">
+      <h2 id="journey-title">How one story gets published</h2>
+      <div class="journey">
+        <div class="rail" aria-hidden="true">
+          <span class="progress"></span>
+          <ol>
+            <li class="is-active">Found</li>
+            <li>Draft</li>
+            <li class="person">Review</li>
+            <li>Live</li>
+          </ol>
+        </div>
+        <ol class="cards">
+          <li class="card is-active">
+            <h3>1. Found</h3>
+            <p class="meta">{{ story.source }}</p>
+            <p><a href="{{ story.source_url }}">{{ story.source_title }}</a></p>
+          </li>
+          <li class="card">
+            <h3>2. Draft</h3>
+            <p class="meta">What a new draft looks like</p>
+            <pre>{{ draft }}</pre>
+          </li>
+          <li class="card person">
+            <h3>3. Review</h3>
+            <p class="card-title">{{ story.title }}</p>
+            <p>{{ story.description }}</p>
+          </li>
+          <li class="card">
+            <h3>4. Live</h3>
+            <p class="meta">Source published <time datetime="{{ story.published }}">{{ story.published_label }}</time></p>
+            <p><a href="{{ root }}updates/{{ story.slug }}/">Read the published update</a></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="band" aria-labelledby="sections-title">
+      <h2 id="sections-title">What's on this site</h2>
+      <ul class="tiles">
+        {% for path, name, mark, word, text in [
+          ("updates", "SEO Knowledge & Updates", "is-live", "Live", "Short summaries of SEO and AI search news, with sources and why each one matters."),
+          ("automation", "Automation Lab", "is-live", "Live", "The Python script and publishing steps behind the news, and their limits."),
+          ("projects", "Projects", "is-progress", "In progress", "What I built, what I learned and what is still in progress."),
+          ("link-building", "Link Building & Outreach", "is-planned", "Planned", "My planned research process. No client work or sample report yet."),
+        ] %}
+        <li class="{{ mark }}">
+          <p class="state"><span class="mark {{ mark }}" aria-hidden="true"></span>{{ word }}</p>
+          <h3><a href="{{ root }}{{ path }}/">{{ name }}</a></h3>
+          <p class="muted">{{ text }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="band close" aria-labelledby="role-title">
+      <div>
+        <h2 id="role-title">Looking for a junior role</h2>
+        <p class="actions"><a class="button" href="{{ linkedin_url }}">Message me on LinkedIn</a></p>
       </div>
       <dl class="facts">
         <dt>Looking for</dt>
@@ -22,46 +164,5 @@
         <dt>Now</dt>
         <dd>Learning SEO in practice by building this site</dd>
       </dl>
-    </section>
-
-    <section class="row home-section" aria-labelledby="latest-title">
-      <h2 id="latest-title">Latest updates</h2>
-      <div>
-        <ul class="log">
-          {% for item in latest %}{{ log_row(item, root) }}{% endfor %}
-        </ul>
-        <p><a href="{{ root }}updates/">All {{ total }} updates</a></p>
-      </div>
-    </section>
-
-    <section class="row home-section" aria-labelledby="sections-title">
-      <h2 id="sections-title">What's on this site</h2>
-      <ul class="section-list">
-        <li>
-          <h3><a href="{{ root }}updates/">SEO Knowledge &amp; Updates</a></h3>
-          <p>Short summaries of SEO and AI search news, with sources and why each one matters.</p>
-        </li>
-        <li>
-          <h3><a href="{{ root }}automation/">Automation Lab</a></h3>
-          <p>The Python script and publishing steps behind the news, and their limits.</p>
-        </li>
-        <li>
-          <h3><a href="{{ root }}projects/">Projects</a></h3>
-          <p>What I built, what I learned and what is still in progress.</p>
-        </li>
-        <li>
-          <h3><a href="{{ root }}link-building/">Link Building &amp; Outreach</a></h3>
-          <p>My planned research process. No client work or sample report yet.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="row home-section" aria-labelledby="how-title">
-      <h2 id="how-title">How this site works</h2>
-      <ul class="steps">
-        <li><strong>Collect:</strong> a script checks 23 sources daily.</li>
-        <li><strong>Review:</strong> summaries are drafted with AI help, and I check and approve each one.</li>
-        <li><strong>Publish:</strong> tests run before it goes live.</li>
-      </ul>
     </section>
 {% endblock %}

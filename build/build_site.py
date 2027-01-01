@@ -2,9 +2,11 @@
 
 from datetime import date
 from html import unescape
+import json
 from pathlib import Path
 import re
 import shutil
+import sys
 from xml.sax.saxutils import escape
 
 import markdown
@@ -17,6 +19,12 @@ STATIC_DIR = PROJECT_ROOT / "static"
 SITE_ROOT_DIR = PROJECT_ROOT / "site_root"
 CONTENT_DIR = PROJECT_ROOT / "content"
 OUTPUT_DIR = PROJECT_ROOT / "docs"
+SOURCES_FILE = PROJECT_ROOT / "data" / "sources.json"
+LOG_FILE = PROJECT_ROOT / "research.log"
+
+# The home page shows what a new draft looks like, so it uses the script's own format.
+sys.path.insert(0, str(PROJECT_ROOT / "automation"))
+from collect import Item, draft_text  # noqa: E402
 
 SITE_NAME = "SEO Knowledge Hub"
 # The public address on GitHub Pages. Change this one line if the address changes.
@@ -40,6 +48,8 @@ GITHUB_URL = "https://github.com/hoseindodangeh1996-cpu"
 TITLE_LIMIT = 60
 HOME_LATEST = 5
 NOT_FOUND_LATEST = 3
+# The example searches on the home page. One with no matching update is not shown.
+SEARCH_QUERIES = ("chatgpt", "search console", "google ads", "ai overviews")
 
 # Every public page adds itself here while the site is built: (url, lastmod).
 sitemap_entries = []
@@ -125,7 +135,7 @@ def slugify(text):
 
 
 def sectionize(html):
-    """Split rendered Markdown at each <h2> so headings can sit in the margin.
+    """Split rendered Markdown at each <h2> into one <section> per heading.
 
     Returns the text before the first heading and the sections after it.
     """
@@ -288,6 +298,104 @@ def build_updates(env, updates):
         )
 
 
+def short_date(value):
+    """2026-12-29 -> 29 Dec 2026."""
+    day = date.fromisoformat(value)
+    return f"{day.day} {day.strftime('%b %Y')}"
+
+
+def words(text):
+    """Lower-case words with a space at both ends, so that only whole words match."""
+    return f" {' '.join(re.findall(r'[a-z0-9]+', text.lower()))} "
+
+
+def search_data(updates):
+    """The newest updates for each example search, matched on title and tags."""
+    items = []
+    queries = []
+
+    def add(query, matches):
+        ids = []
+        for update in matches[:HOME_LATEST]:
+            row = {
+                "slug": update["slug"],
+                "title": update["title"],
+                "date": short_date(update["published"]),
+                "source": update["source"],
+                "type": update["type"],
+            }
+            if row not in items:
+                items.append(row)
+            ids.append(items.index(row))
+        queries.append({"q": query, "count": len(matches), "ids": ids})
+
+    add("latest", updates)
+    for query in SEARCH_QUERIES:
+        matches = [
+            update
+            for update in updates
+            if any(words(query) in words(text) for text in [update["title"], *update["tags_list"]])
+        ]
+        if matches:
+            add(query, matches)
+    return {"items": items, "queries": queries}
+
+
+def read_log(path, names):
+    """The last finished run in research.log, or None if there is none.
+
+    Only counts and source names are kept. Draft titles, paths, addresses and
+    error messages in the log are never copied to the site.
+    """
+    if not path.exists():
+        return None
+    current = []
+    last = None
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        match = re.fullmatch(r"(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d),\d+ (?:INFO|WARNING) (.*)", line)
+        if not match:
+            continue
+        day, time, message = match.groups()
+        if re.fullmatch(r"done: \d+ new drafts, \d+ sources failed", message):
+            entry = {"time": time, "name": "done", "items": message[len("done: ") :]}
+            day = date.fromisoformat(day)
+            last = {"date": f"{day.day} {day.strftime('%B %Y')}", "lines": current + [entry]}
+            current = []
+            continue
+        for name in names:
+            if not message.startswith(f"{name}: "):
+                continue
+            rest = message[len(name) + 2 :]
+            counts = re.fullmatch(r"(\d+ items), (\d+ new)(, \d+ older left for later)?", rest)
+            if counts:
+                items, new, older = counts.groups()
+                current.append({"time": time, "name": name, "items": items, "new": new, "older": older})
+            elif rest.startswith("failed ("):
+                current.append({"time": time, "name": name, "failed": True})
+    return last
+
+
+def home_context(updates, log_path=LOG_FILE):
+    """Everything the home page shows, all of it from data/, content/ and the log."""
+    sources = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))["sources"]
+    names = [source["name"] for source in sources]
+    story = next((update for update in updates if update["type"] == "Official"), None)
+    draft = None
+    if story:
+        kind = next((s["kind"] for s in sources if s["name"] == story["source"]), "rss")
+        item = Item(story["source_title"], story["source_url"], date.fromisoformat(story["published"]))
+        draft = draft_text(item, {"kind": kind, "type": story["type"], "name": story["source"]})
+    return {
+        "total": len(updates),
+        "source_names": names,
+        "newest_date": short_date(updates[0]["published"]) if updates else None,
+        "search": search_data(updates),
+        "story": story,
+        "draft": draft,
+        "log": read_log(log_path, names),
+    }
+
+
 def build_not_found(env, latest):
     """Build the 404 page GitHub Pages shows for unknown addresses.
 
@@ -325,6 +433,8 @@ def write_sitemap():
 
 def main():
     env = create_environment()
+    # A photo in static/avatar.jpg replaces the "HD" initials.
+    env.globals["avatar_photo"] = (STATIC_DIR / "avatar.jpg").exists()
     clean_output()
     copy_static()
     (OUTPUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
@@ -337,8 +447,7 @@ def main():
         section="home",
         title=HOME_TITLE,
         description=HOME_DESCRIPTION,
-        latest=updates[:HOME_LATEST],
-        total=len(updates),
+        **home_context(updates),
         json_ld={
             "@context": "https://schema.org",
             "@type": "WebSite",
