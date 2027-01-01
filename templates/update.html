@@ -1,11 +1,41 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <article class="page update">
-      <p class="kicker">{{ update.type }} · {{ update.source }} · <time datetime="{{ update.published }}">{{ update.published_label }}</time></p>
-      <h1>{{ update.title }}</h1>
-      {{ update.body | safe }}
-      <p class="source-link">Source: <a href="{{ update.source_url }}">{{ update.source_title }}</a></p>
-      <p class="back-link"><a href="{{ root }}updates/">All updates</a></p>
+    <article class="prose update">
+      <div class="row title-row">
+        <div class="col-main">
+          <h1>{{ update.title }}</h1>
+          {{ intro | safe }}
+        </div>
+        <dl class="facts">
+          <dt>Type</dt>
+          <dd>{{ update.type }}</dd>
+          <dt>Source</dt>
+          <dd>{{ update.source }}</dd>
+          <dt>Source published</dt>
+          <dd><time datetime="{{ update.published }}">{{ update.published_label }}</time></dd>
+          {% if update.tags_list %}
+          <dt>Tags</dt>
+          <dd>{{ update.tags_list | join(" / ") }}</dd>
+          {% endif %}
+        </dl>
+      </div>
+      {{ sections | safe }}
+      <div class="row source">
+        <p class="label">Read the original</p>
+        <p><a href="{{ update.source_url }}">{{ update.source_title }}</a></p>
+      </div>
     </article>
+
+    <nav class="pager" aria-label="More updates">
+      {% for label, item in [("Newer", update.newer), ("Older", update.older)] %}
+      <div>
+        {%- if item %}
+        <p class="meta">{{ label }}</p>
+        <a href="{{ root }}updates/{{ item.slug }}/">{{ item.title }}</a>
+        {% endif -%}
+      </div>
+      {% endfor %}
+    </nav>
+    <p class="back-link"><a href="{{ root }}updates/">Back to all updates</a></p>
 {% endblock %}

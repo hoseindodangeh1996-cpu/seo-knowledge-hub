@@ -3,31 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Automation Lab · SEO Knowledge Hub</title>
-  <meta name="description" content="How the Python workflow behind SEO Knowledge Hub works, what it automates, and what is still done by hand.">
+  <title>Automation Lab: How the News Workflow Works · SEO Knowledge Hub</title>
+  <meta name="description" content="A daily Python script checks 23 sources and saves empty drafts. See what is automated, what needs a person, and where the limits are.">
   
   <link rel="canonical" href="https://hoseindodangeh1996-cpu.github.io/seo-knowledge-hub/automation/">
   <meta property="og:site_name" content="SEO Knowledge Hub">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Automation Lab · SEO Knowledge Hub">
-  <meta property="og:description" content="How the Python workflow behind SEO Knowledge Hub works, what it automates, and what is still done by hand.">
+  <meta property="og:title" content="Automation Lab: How the News Workflow Works · SEO Knowledge Hub">
+  <meta property="og:description" content="A daily Python script checks 23 sources and saves empty drafts. See what is automated, what needs a person, and where the limits are.">
   <meta property="og:url" content="https://hoseindodangeh1996-cpu.github.io/seo-knowledge-hub/automation/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../static/css/main.css">
   <script src="../static/js/theme.js"></script>
+  
+  
 </head>
-<body>
+<body id="top" class="page-automation">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="site-name" href="../">SEO Knowledge Hub</a>
     <nav aria-label="Main">
       <ul>
+        
         <li><a href="../updates/">Updates</a></li>
-        <li><a href="../automation/">Automation Lab</a></li>
+        
+        <li><a href="../automation/" aria-current="page">Automation Lab</a></li>
+        
         <li><a href="../projects/">Projects</a></li>
+        
         <li><a href="../link-building/">Link Building</a></li>
+        
         <li><a href="../about/">About</a></li>
+        
         <li><a href="../contact/">Contact</a></li>
+        
       </ul>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
@@ -38,35 +48,56 @@
     </button>
   </header>
 
-  <main>
+  <main id="main">
     
-    <article class="page">
-      <h1>Automation Lab</h1>
-      <p>This page documents the Python tooling behind this site. I update it as the work progresses, and I only describe things that actually exist.</p>
+    <article class="prose">
+      <div class="row title-row">
+        <div class="col-main">
+          <h1>Automation Lab</h1>
+          <p>This page documents the Python tooling behind this site. I update it as the work progresses, and I only describe things that actually exist.</p>
+        </div>
+      </div>
+      <section class="row block" id="what-works-today">
 <h2>What works today</h2>
+<div class="block-body">
 <ul>
-<li><strong>Site build.</strong> A Python script turns Markdown files and Jinja2 templates into the finished HTML pages. One command rebuilds the whole site.</li>
+<li>A daily timer runs a Python script that checks 23 sources (RSS feeds and one sitemap).</li>
+<li>It skips links already seen, keeps items from the last 30 days, filters broad feeds by keyword and takes up to 5 per source each run.</li>
+<li>It saves empty drafts with the source link and date. It does not write summaries.</li>
+<li>Publishing checks required fields, asks me to confirm, builds the site, runs tests, then commits and pushes.</li>
 </ul>
-<h2>What I'm building next</h2>
-<ul>
-<li><strong>Source discovery.</strong> Reading the RSS feeds of official blogs and established SEO publications to find new articles.</li>
-<li><strong>Duplicate and relevance checks.</strong> Skipping items that were already seen, are out of date, or are off-topic.</li>
-<li><strong>Draft preparation.</strong> Creating a draft for each item with its source, original publication date, and type.</li>
-<li><strong>Validation.</strong> Checking every draft for required fields and working links before it can be published.</li>
-</ul>
-<h2>What stays manual</h2>
-<p>I read the original article and write the summary myself. Nothing is published until I have reviewed it.</p>
+</div>
+</section>
+<section class="row block" id="what-needs-a-person">
+<h2>What needs a person</h2>
+<div class="block-body">
+<p>Reading the source, writing the summary and the Why it matters note, and approving publication. Summaries are drafted with AI help, and I check and approve each one before it goes live. Some updates are added by hand from pages outside the 23 sources.</p>
+</div>
+</section>
+<section class="row block" id="known-limits">
 <h2>Known limits</h2>
+<div class="block-body">
 <ul>
 <li>Feeds usually carry only a short excerpt, so the workflow can find an article but cannot judge its quality.</li>
 <li>The workflow runs on my own computer, so it only runs when that computer is on.</li>
+<li>It does not check that every link still works.</li>
 </ul>
+</div>
+</section>
     </article>
 
   </main>
 
-  <footer>
-    <p>Hosein Dodangeh · Built with hand-written HTML and CSS.</p>
+  <footer class="row">
+    <p class="footer-name">Hosein Dodangeh</p>
+    <div>
+      <ul class="inline-links">
+        <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
+        <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
+      </ul>
+      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+      <p class="back-to-top"><a href="#top">Back to top</a></p>
+    </div>
   </footer>
 </body>
 </html>

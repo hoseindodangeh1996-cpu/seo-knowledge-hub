@@ -1,20 +1,36 @@
 {% extends "base.html" %}
 
-{% block content %}
-    <section class="intro">
-      <h1>SEO Knowledge &amp; Updates</h1>
-      <p class="lead">Short, sourced summaries of SEO news and research, with a note on why each one matters.</p>
-    </section>
+{% block scripts %}<script src="{{ root }}static/js/filter.js" defer></script>{% endblock %}
 
-    <section aria-label="All updates">
+{% block content %}
+    <div class="row title-row">
+      <div class="col-main">
+        <h1>SEO and AI search news</h1>
+        <p class="lead">Short, sourced summaries of SEO news and research, with a note on why each one matters.</p>
+        <p>Official: from the company itself. Commentary: reporting or analysis from another publisher.</p>
+        <div class="filters" role="group" aria-label="Filter by type" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All {{ total }}</button>
+          {% for name, count in type_counts %}
+          <button type="button" data-filter="{{ name }}" aria-pressed="false">{{ name }} {{ count }}</button>
+          {% endfor %}
+        </div>
+        <p class="meta" role="status"></p>
+      </div>
+    </div>
+
+    {% for month, items in months %}
+    <section class="row month" aria-labelledby="month-{{ loop.index }}">
+      <h2 id="month-{{ loop.index }}">{{ month }}</h2>
       <ul class="update-list">
-        {% for update in updates %}
-        <li>
-          <p class="kicker">{{ update.type }} · {{ update.source }} · <time datetime="{{ update.published }}">{{ update.published_label }}</time></p>
-          <h2><a href="{{ root }}updates/{{ update.slug }}/">{{ update.title }}</a></h2>
-          <p>{{ update.description }}</p>
+        {% for update in items %}
+        <li data-type="{{ update.type }}">
+          <p class="meta"><time datetime="{{ update.published }}">{{ update.day_label }}</time> · <span class="type type-{{ update.type | lower }}">{{ update.type }}</span> · {{ update.source }}</p>
+          <h3><a href="{{ root }}updates/{{ update.slug }}/">{{ update.title }}</a></h3>
+          <p class="summary">{{ update.description }}</p>
+          {% if update.tags_list %}<p class="tags">{{ update.tags_list | join(" / ") }}</p>{% endif %}
         </li>
         {% endfor %}
       </ul>
     </section>
+    {% endfor %}
 {% endblock %}

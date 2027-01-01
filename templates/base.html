@@ -16,18 +16,18 @@
   <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{ root }}static/css/main.css">
   <script src="{{ root }}static/js/theme.js"></script>
+  {% block scripts %}{% endblock %}
+  {% if json_ld %}<script type="application/ld+json">{{ json_ld | tojson }}</script>{% endif %}
 </head>
-<body>
+<body id="top"{% if section %} class="page-{{ section }}"{% endif %}>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="site-name" href="{{ root or './' }}">SEO Knowledge Hub</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="{{ root }}updates/">Updates</a></li>
-        <li><a href="{{ root }}automation/">Automation Lab</a></li>
-        <li><a href="{{ root }}projects/">Projects</a></li>
-        <li><a href="{{ root }}link-building/">Link Building</a></li>
-        <li><a href="{{ root }}about/">About</a></li>
-        <li><a href="{{ root }}contact/">Contact</a></li>
+        {% for key, label in [("updates", "Updates"), ("automation", "Automation Lab"), ("projects", "Projects"), ("link-building", "Link Building"), ("about", "About"), ("contact", "Contact")] %}
+        <li><a href="{{ root }}{{ key }}/"{% if section == key %} aria-current="{{ 'true' if update else 'page' }}"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
       </ul>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
@@ -38,12 +38,20 @@
     </button>
   </header>
 
-  <main>
+  <main id="main">
     {% block content %}{% endblock %}
   </main>
 
-  <footer>
-    <p>Hosein Dodangeh · Built with hand-written HTML and CSS.</p>
+  <footer class="row">
+    <p class="footer-name">Hosein Dodangeh</p>
+    <div>
+      <ul class="inline-links">
+        <li><a href="{{ linkedin_url }}">LinkedIn</a></li>
+        <li><a href="{{ github_url }}">GitHub</a></li>
+      </ul>
+      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+      <p class="back-to-top"><a href="#top">Back to top</a></p>
+    </div>
   </footer>
 </body>
 </html>

@@ -1,32 +1,67 @@
 {% extends "base.html" %}
+{% from "macros.html" import log_row %}
 
 {% block content %}
-    <section class="intro">
-      <p class="kicker">Hosein Dodangeh · SEO &amp; Python automation</p>
-      <h1>Learning SEO by building real things.</h1>
-      <p class="lead">I'm working toward a career in SEO, and this site is how I practice it: I follow the industry, write up what matters, and build small Python tools for the repetitive parts.</p>
-      <p>It's a working portfolio and a live experiment. Everything here is something I built or researched myself, and I try to be clear about what is finished and what is still in progress.</p>
+    <section class="row hero">
+      <p class="kicker">Hosein Dodangeh · Yerevan</p>
+      <h1>Junior SEO who <em>builds Python tools</em>.</h1>
+      <div class="hero-main">
+        <p class="lead">I'm looking for a junior role in SEO, link building or Python automation. I built this site to show how I work.</p>
+        <p>It collects SEO and AI search news and documents my projects. I mark what is done, in progress or only planned.</p>
+        <p class="actions">
+          <a class="button" href="{{ linkedin_url }}">Message me on LinkedIn</a>
+          <a href="{{ github_url }}">View my GitHub</a>
+          <a href="{{ root }}updates/">Read the updates</a>
+        </p>
+      </div>
+      <dl class="facts">
+        <dt>Looking for</dt>
+        <dd>A junior role in SEO, link building or Python automation</dd>
+        <dt>Works with</dt>
+        <dd>Python, Jinja2, HTML, CSS, Git, Google Search Console, Bing Webmaster Tools</dd>
+        <dt>Now</dt>
+        <dd>Learning SEO in practice by building this site</dd>
+      </dl>
     </section>
 
-    <section aria-labelledby="sections-title">
+    <section class="row home-section" aria-labelledby="latest-title">
+      <h2 id="latest-title">Latest updates</h2>
+      <div>
+        <ul class="log">
+          {% for item in latest %}{{ log_row(item, root) }}{% endfor %}
+        </ul>
+        <p><a href="{{ root }}updates/">All {{ total }} updates</a></p>
+      </div>
+    </section>
+
+    <section class="row home-section" aria-labelledby="sections-title">
       <h2 id="sections-title">What's on this site</h2>
       <ul class="section-list">
         <li>
           <h3><a href="{{ root }}updates/">SEO Knowledge &amp; Updates</a></h3>
-          <p>Short, sourced summaries of SEO news and research, with a note on why each one matters.</p>
+          <p>Short summaries of SEO and AI search news, with sources and why each one matters.</p>
         </li>
         <li>
           <h3><a href="{{ root }}automation/">Automation Lab</a></h3>
-          <p>How the Python workflow behind this site works: what is automated, what I review by hand, and where its limits are.</p>
+          <p>The Python script and publishing steps behind the news, and their limits.</p>
         </li>
         <li>
-          <h3><a href="{{ root }}projects/">Projects &amp; Case Studies</a></h3>
-          <p>Hands-on SEO work and experiments, written up with what I did and what I learned.</p>
+          <h3><a href="{{ root }}projects/">Projects</a></h3>
+          <p>What I built, what I learned and what is still in progress.</p>
         </li>
         <li>
           <h3><a href="{{ root }}link-building/">Link Building &amp; Outreach</a></h3>
-          <p>My research process for finding relevant, legitimate link opportunities, with sample reports.</p>
+          <p>My planned research process. No client work or sample report yet.</p>
         </li>
+      </ul>
+    </section>
+
+    <section class="row home-section" aria-labelledby="how-title">
+      <h2 id="how-title">How this site works</h2>
+      <ul class="steps">
+        <li><strong>Collect:</strong> a script checks 23 sources daily.</li>
+        <li><strong>Review:</strong> summaries are drafted with AI help, and I check and approve each one.</li>
+        <li><strong>Publish:</strong> tests run before it goes live.</li>
       </ul>
     </section>
 {% endblock %}

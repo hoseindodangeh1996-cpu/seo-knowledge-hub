@@ -1,8 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <article class="page">
-      <h1>{{ heading }}</h1>
-      {{ body | safe }}
+    <article class="prose">
+      <div class="row title-row">
+        <div class="col-main">
+          <h1>{{ heading }}</h1>
+          {{ intro | safe }}
+        </div>
+      </div>
+      {{ sections | safe }}
     </article>
 {% endblock %}

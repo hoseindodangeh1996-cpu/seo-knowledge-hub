@@ -1,7 +1,8 @@
 Title: About
-Description: Who I am, what I'm learning, and why I built this site.
+SEO_Title: About Hosein Dodangeh
+Description: I'm Hosein, a junior SEO learner in Yerevan who uses Python for repetitive work and builds projects to learn in practice.
 
-I'm Hosein Dodangeh. I'm building a career in SEO, and I'm doing it the way I learn best: by making things and seeing what happens.
+I'm Hosein Dodangeh, based in Yerevan. I'm building a career in SEO by making things and seeing what happens.
 
 ## Where I am right now
 
@@ -10,7 +11,7 @@ I'm not a senior specialist and I don't pretend to be. I'm at the start, looking
 ## What I work with
 
 - **Python** for automation, mostly with Pandas and OpenPyXL: turning messy spreadsheets into clean, repeatable reports.
-- **HTML, CSS and JavaScript**: enough to build and maintain a site like this one by hand.
+- **HTML, CSS and JavaScript**: enough to understand, change and maintain a site like this one, with help from AI coding tools.
 - **Git and GitHub** for keeping track of my work.
 
 ## What I'm learning
@@ -19,6 +20,8 @@ SEO, in practice rather than only in theory: how search engines read a page, how
 
 ## Why this site exists
 
-A CV can say "I know SEO and Python." I'd rather show it. This site is written by hand and built with a small Python script, and I'm writing the workflow that will help me keep it up to date.
+A CV can say "I know SEO and Python." I'd rather show it. This site is built with a small Python script. A second script finds news for me to review.
 
 I use AI tools when I write code, the same way I'd use documentation or ask a more experienced colleague. I make a point of understanding what I build.
+
+[LinkedIn](https://www.linkedin.com/in/hosein-dodangeh-9603a52bb) · [GitHub](https://github.com/hoseindodangeh1996-cpu)

@@ -1,10 +1,9 @@
 Title: Contact
-Description: How to reach Hosein Dodangeh about SEO, link building, or Python automation work.
+SEO_Title: Contact Hosein Dodangeh
+Description: Message Hosein on LinkedIn about junior SEO, link building, outreach or Python automation roles, or see his code on GitHub.
 
-The best way to reach me is a message on LinkedIn.
-
-- **LinkedIn:** [linkedin.com/in/hosein-dodangeh-9603a52bb](https://www.linkedin.com/in/hosein-dodangeh-9603a52bb)
-- **GitHub:** [github.com/hoseindodangeh1996-cpu](https://github.com/hoseindodangeh1996-cpu)
+- [Send me a message on LinkedIn.](https://www.linkedin.com/in/hosein-dodangeh-9603a52bb)
+- [To see my code, visit my GitHub.](https://github.com/hoseindodangeh1996-cpu)
 
 ## What I'm looking for
 

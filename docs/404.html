@@ -16,18 +16,28 @@
   <link rel="icon" href="/seo-knowledge-hub/static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/seo-knowledge-hub/static/css/main.css">
   <script src="/seo-knowledge-hub/static/js/theme.js"></script>
+  
+  
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="site-name" href="/seo-knowledge-hub/">SEO Knowledge Hub</a>
     <nav aria-label="Main">
       <ul>
+        
         <li><a href="/seo-knowledge-hub/updates/">Updates</a></li>
+        
         <li><a href="/seo-knowledge-hub/automation/">Automation Lab</a></li>
+        
         <li><a href="/seo-knowledge-hub/projects/">Projects</a></li>
+        
         <li><a href="/seo-knowledge-hub/link-building/">Link Building</a></li>
+        
         <li><a href="/seo-knowledge-hub/about/">About</a></li>
+        
         <li><a href="/seo-knowledge-hub/contact/">Contact</a></li>
+        
       </ul>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
@@ -38,18 +48,63 @@
     </button>
   </header>
 
-  <main>
+  <main id="main">
     
-    <article class="page">
-      <h1>Page not found</h1>
-      <p>This page doesn't exist, or it has moved.</p>
-      <p><a href="/seo-knowledge-hub/">Go to the home page</a> or <a href="/seo-knowledge-hub/updates/">browse all updates</a>.</p>
-    </article>
+    <div class="row title-row">
+      <p class="error-code" aria-hidden="true">404</p>
+      <div class="col-main">
+        <h1>Page not found</h1>
+        <p>We can't find that page. It may have moved.</p>
+        <p class="actions">
+          <a href="/seo-knowledge-hub/">Go to the home page</a>
+          <a href="/seo-knowledge-hub/updates/">Read the updates</a>
+        </p>
+      </div>
+    </div>
+
+    <section class="row home-section" aria-labelledby="latest-title">
+      <h2 id="latest-title">Latest updates</h2>
+      <ul class="log">
+        
+<li>
+  <time class="meta" datetime="2026-12-31">31 Dec</time>
+  <div>
+    <h3><a href="/seo-knowledge-hub/updates/google-s-ai-tracking-tag-is-showing-up-in-chatgpt-citations/">Google&#39;s AI tracking tag is showing up in ChatGPT citations</a></h3>
+    <p class="meta">Search Engine Roundtable</p>
+  </div>
+</li>
+
+<li>
+  <time class="meta" datetime="2026-12-30">30 Dec</time>
+  <div>
+    <h3><a href="/seo-knowledge-hub/updates/google-ads-will-pause-whole-accounts-that-run-restricted-ads/">Google Ads will pause whole accounts that run restricted ads without certification</a></h3>
+    <p class="meta">Search Engine Journal</p>
+  </div>
+</li>
+
+<li>
+  <time class="meta" datetime="2026-12-30">30 Dec</time>
+  <div>
+    <h3><a href="/seo-knowledge-hub/updates/hackers-stole-code-from-two-gemini-4-models-and-the-fbi-is-r/">Hackers stole code from two Gemini 4 models, and the FBI is reportedly investigating</a></h3>
+    <p class="meta">The Verge</p>
+  </div>
+</li>
+
+      </ul>
+    </section>
 
   </main>
 
-  <footer>
-    <p>Hosein Dodangeh · Built with hand-written HTML and CSS.</p>
+  <footer class="row">
+    <p class="footer-name">Hosein Dodangeh</p>
+    <div>
+      <ul class="inline-links">
+        <li><a href="https://www.linkedin.com/in/hosein-dodangeh-9603a52bb">LinkedIn</a></li>
+        <li><a href="https://github.com/hoseindodangeh1996-cpu">GitHub</a></li>
+      </ul>
+      <p class="meta">Built with Python, Jinja2 and Markdown.</p>
+      <p class="back-to-top"><a href="#top">Back to top</a></p>
+    </div>
   </footer>
 </body>
 </html>

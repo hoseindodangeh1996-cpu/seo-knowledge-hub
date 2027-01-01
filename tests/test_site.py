@@ -3,6 +3,7 @@
 Run "make build" first ("make test" does this for you).
 """
 
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -166,7 +167,37 @@ def test_internal_links_point_to_real_files(page):
 
 def test_404_links_use_the_site_path():
     for link in parse(DOCS / "404.html").links:
-        assert link.startswith("/seo-knowledge-hub/"), link
+        assert link.startswith(("/seo-knowledge-hub/", "https://", "#")), link
+
+
+# ------------------------------------------------------------ updates and structured data
+
+
+def update_links(page):
+    """Links from one page to single update pages, in page order."""
+    return [link for link in parse(page).links if re.search(r"updates/[^/]+/$", link)]
+
+
+def test_home_shows_the_newest_updates_first():
+    latest = update_links(DOCS / "index.html")
+    listed = [link.removeprefix("../") for link in update_links(DOCS / "updates" / "index.html")]
+    listed = [link if link.startswith("updates/") else f"updates/{link}" for link in listed]
+    assert latest and latest == listed[: len(latest)]
+
+
+def test_each_month_has_one_group():
+    html = (DOCS / "updates" / "index.html").read_text(encoding="utf-8")
+    months = re.findall(r'<h2 id="month-\d+">([^<]+)</h2>', html)
+    assert months and len(months) == len(set(months))
+
+
+@pytest.mark.parametrize("page", public_pages, ids=label)
+def test_json_ld_is_valid(page):
+    html = page.read_text(encoding="utf-8")
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL):
+        data = json.loads(block)
+        assert data["@context"] == "https://schema.org"
+        assert "datePublished" not in data
 
 
 # ------------------------------------------------------------ contrast

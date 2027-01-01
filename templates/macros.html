@@ -1,0 +1,10 @@
+{# One dated row, used by "Latest updates" on the home and 404 pages. #}
+{% macro log_row(update, root) %}
+<li>
+  <time class="meta" datetime="{{ update.published }}">{{ update.day_label }}</time>
+  <div>
+    <h3><a href="{{ root }}updates/{{ update.slug }}/">{{ update.title }}</a></h3>
+    <p class="meta">{{ update.source }}</p>
+  </div>
+</li>
+{% endmacro %}
